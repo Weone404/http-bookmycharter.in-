@@ -51,6 +51,8 @@ export interface RouteEntry {
 }
 
 const TODAY: IsoDate = '2026-09-17';
+/** Pages whose content changed in the booking-keyword update. */
+const UPDATED: IsoDate = '2026-10-06';
 
 export const ROUTES: readonly RouteEntry[] = [
   {
@@ -65,7 +67,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 1.0,
     changeFrequency: 'weekly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
 
   // ---------------------------------------------------------------- private charter
@@ -81,7 +83,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.9,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/private-charter/private-jet-charter',
@@ -96,7 +98,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.9,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/private-charter/aircraft-charter',
@@ -111,7 +113,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/private-charter/turboprop-charter',
@@ -172,7 +174,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.9,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/helicopter-charter/private-helicopter-charter',
@@ -187,7 +189,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.85,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/helicopter-charter/helicopter-rental',
@@ -202,7 +204,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/helicopter-charter/vvip-helicopter-charter',
@@ -262,7 +264,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.75,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/helicopter-charter/aerial-services',
@@ -354,7 +356,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/services/corporate-charter',
@@ -399,7 +401,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/services/cargo-charter',
@@ -414,7 +416,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/services/group-charter',
@@ -429,7 +431,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/services/aerial-photography-and-film',
@@ -519,7 +521,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.85,
     changeFrequency: 'weekly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/how-it-works',
@@ -593,7 +595,7 @@ export const ROUTES: readonly RouteEntry[] = [
     index: true,
     priority: 0.8,
     changeFrequency: 'monthly',
-    lastModified: TODAY,
+    lastModified: UPDATED,
   },
   {
     path: '/chardham/kedarnath-helicopter',

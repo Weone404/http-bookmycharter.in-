@@ -19,7 +19,7 @@ const LEGACY_REDIRECTS = {
   '/private-jet-charter-delhi': '/destinations/delhi',
   '/helicopter-charter-services': '/helicopter-charter',
   '/helicopter-booking': '/helicopter-charter',
-  '/corporate-helicopter-charter': '/helicopter-charter/corporate-helicopter',
+  '/corporate-helicopter-charter': '/services/corporate-charter',
 
   // Remaining legacy routes.
   '/private-helicopter-charter': '/helicopter-charter/private-helicopter-charter',
@@ -60,6 +60,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // One host only: www.bookmycharter.in is served by the same deployment,
+      // so without this Google sees two copies of every page.
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.bookmycharter.in' }],
+        destination: 'https://bookmycharter.in/:path*',
+        permanent: true,
+      },
       ...Object.entries(LEGACY_REDIRECTS)
         // A path that already equals its destination needs no redirect.
         .filter(([source, destination]) => source !== destination)
