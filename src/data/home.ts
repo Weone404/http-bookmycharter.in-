@@ -192,3 +192,14 @@ export const HOME_SERVICES: readonly HomeService[] = [
     summary: 'Corporate charter for executive teams, multi-city days and regular business travel.',
   },
 ];
+
+/** The other services, as one row of links under the five cards. */
+export const HOME_MORE_SERVICES: readonly { readonly label: string; readonly href: Path }[] = [
+  { label: 'Air Ambulance', href: '/services/air-ambulance' },
+  { label: 'Cargo Charter', href: '/services/cargo-charter' },
+  { label: 'Group Charter', href: '/services/group-charter' },
+  { label: 'Private Helicopter', href: '/helicopter-charter/private-helicopter-charter' },
+  { label: 'Helicopter Rental', href: '/helicopter-charter/helicopter-rental' },
+  { label: 'Helicopter for Wedding', href: '/helicopter-charter/wedding-helicopter' },
+  { label: 'Private Aircraft Charter', href: '/private-charter/aircraft-charter' },
+];

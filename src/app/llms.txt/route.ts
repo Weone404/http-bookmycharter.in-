@@ -58,7 +58,7 @@ export function GET() {
     '',
     '## Charter by state, district and pincode',
     '',
-    `Every district, pincode and locality in India has its own page with the nearest airports (distance and direction) and estimated flying times: ${totals.districts} districts, ${totals.pins} pincodes, ${totals.areas} localities. URL pattern: /charter/<state>/<district>/<pincode>/<locality>. Start at ${absoluteUrl('/charter')}.`,
+    `Every state and district in India has its own page with the nearest airports (distance and direction) and estimated flying times: ${totals.states} states and union territories, ${totals.districts} districts. Any of ${totals.pins} pincodes or ${totals.areas} localities can be looked up with the search at ${absoluteUrl('/charter')}.`,
     '',
     ...STATES.map((st) => `- [Private jet & helicopter charter in ${st.name}](${absoluteUrl(stateHref(st))})`),
     '',

@@ -85,10 +85,6 @@ export const totals = {
   areas: STATES.reduce((n, s) => n + s.districts.reduce((m, d) => m + d.areas, 0), 0),
 };
 
-/** Area pages per sitemap file (the limit is 50,000). */
-export const AREAS_PER_SITEMAP = 45_000;
-export const AREA_SITEMAP_FILES = Math.ceil(totals.areas / AREAS_PER_SITEMAP);
-
 // ----------------------------------------------------------------- geography
 export { bearing, compassWord, kmBetween };
 

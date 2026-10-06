@@ -86,6 +86,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       `${head}.`,
     ]),
     path: pinHref(state, district, pin.pin),
+    // Live for visitors and the search, kept out of the index (see robots.ts).
+    index: false,
   });
 }
 

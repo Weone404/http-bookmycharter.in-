@@ -71,9 +71,9 @@ export const ROUTES: readonly RouteEntry[] = [
   // ---------------------------------------------------------------- private charter
   {
     path: '/private-charter',
-    title: 'Private Charter Flights in India',
+    title: 'Private Charter Booking in India',
     description:
-      'Private charter means hiring a whole aircraft for your trip. See how it works in India, which aircraft fits your group, and what a charter flight costs.',
+      'Private charter booking in India: hire a whole jet, turboprop or helicopter for your own route and time. How it works, which aircraft fits and what it costs.',
     label: 'Private Charter',
     cluster: 'private-charter',
     nav: 'both',
@@ -85,9 +85,9 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/private-charter/private-jet-charter',
-    title: 'Private Jet Charter & Hire in India',
+    title: 'Private Jet Charter Booking & Rental in India',
     description:
-      'Hire a private jet in India. Light, midsize or large jet: which one suits your route and group, what the price depends on, and how to book in a few steps.',
+      'Private jet booking in India: rent a whole jet for your date, route and group of four to twelve. Jet sizes, airports, positioning and cost, before you book.',
     label: 'Private Jet Charter',
     cluster: 'private-charter',
     parent: '/private-charter',
@@ -100,9 +100,9 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/private-charter/aircraft-charter',
-    title: 'Aircraft Charter Flights in India',
+    title: 'Private Aircraft Charter Booking in India',
     description:
-      'Charter a jet, turboprop or larger aircraft in India for business, family or group travel. Learn which aircraft fits your trip and how booking works.',
+      'Private aircraft charter booking in India: compare jets, turboprops and helicopters by airfield, distance and group size, then get one clear quote.',
     label: 'Aircraft Charter',
     cluster: 'private-charter',
     parent: '/private-charter',
@@ -162,9 +162,9 @@ export const ROUTES: readonly RouteEntry[] = [
   // ------------------------------------------------------------- helicopter charter
   {
     path: '/helicopter-charter',
-    title: 'Helicopter Charter & Booking in India',
+    title: 'Helicopter Booking & Charter in India',
     description:
-      'Book a helicopter charter in India for city transfers, business trips, weddings, events and hill travel. How it works, what it costs, and what to check.',
+      'Helicopter booking in India for city transfers, hill trips, weddings and pilgrimages. Where helicopters can land, flying times and what sets the price.',
     label: 'Helicopter Charter',
     cluster: 'helicopter-charter',
     nav: 'both',
@@ -176,9 +176,9 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/helicopter-charter/private-helicopter-charter',
-    title: 'Private Helicopter Charter in India',
+    title: 'Private Helicopter Booking in India',
     description:
-      'Book a private helicopter in India for point-to-point travel. Helipad rules, landing permissions, weather limits and what shapes the price, in plain words.',
+      'Private helicopter booking in India: the whole helicopter on your route and timing. Landing sites, permissions, payload and cost factors in plain words.',
     label: 'Private Helicopter Charter',
     cluster: 'helicopter-charter',
     parent: '/helicopter-charter',
@@ -191,9 +191,9 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/helicopter-charter/helicopter-rental',
-    title: 'Helicopter Rental in India: Hourly Hire',
+    title: 'Helicopter Rental & Booking in India',
     description:
-      'Rent a helicopter in India by the hour or by the day. How helicopter rental differs from a one-way charter, what the hire includes, and what it costs.',
+      'Helicopter rental and booking in India by the hour or the day: blocks of flying time, waiting, the operating area and how hourly hire is priced.',
     label: 'Helicopter Rental',
     cluster: 'helicopter-charter',
     parent: '/helicopter-charter',
@@ -251,9 +251,9 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/helicopter-charter/wedding-helicopter',
-    title: 'Wedding Helicopter Booking in India',
+    title: 'Helicopter for Wedding Booking in India',
     description:
-      'Book a wedding helicopter in India for the couple’s arrival, a flower shower or guest transfers. Landing site, permissions, timing and cost factors explained.',
+      'Book a helicopter for a wedding in India: the couple’s arrival, a flower shower or guest transfers. Landing site, permissions, timing and cost factors.',
     label: 'Wedding Helicopter',
     cluster: 'helicopter-charter',
     parent: '/helicopter-charter',
@@ -346,7 +346,7 @@ export const ROUTES: readonly RouteEntry[] = [
     path: '/services',
     title: 'Air Charter Services in India',
     description:
-      'Air charter services in India for corporate travel, events and helicopter flower dropping. See what each service involves and how to plan it simply.',
+      'Air charter services in India: air ambulance, cargo and group charter, corporate travel and helicopter flower dropping. What each involves and how to book it.',
     label: 'Services',
     cluster: 'services',
     nav: 'footer',
@@ -387,17 +387,47 @@ export const ROUTES: readonly RouteEntry[] = [
     lastModified: TODAY,
   },
   {
-    path: '/services/medical-charter',
-    title: 'Medical Charter & Air Ambulance',
+    path: '/services/air-ambulance',
+    title: 'Air Ambulance Booking in India',
     description:
-      'Medical charter and air ambulance coordination in India, including the equipment, crew and timing such flights require.',
-    label: 'Medical Charter',
+      'Air ambulance booking in India: bed-to-bed patient transfers by jet, turboprop or helicopter with a medical team. What to share, how it works and cost factors.',
+    label: 'Air Ambulance',
     cluster: 'services',
     parent: '/services',
     nav: 'footer',
-    status: 'planned',
+    status: 'live',
     index: true,
-    priority: 0.7,
+    priority: 0.8,
+    changeFrequency: 'monthly',
+    lastModified: TODAY,
+  },
+  {
+    path: '/services/cargo-charter',
+    title: 'Cargo Aircraft Charter Booking in India',
+    description:
+      'Cargo aircraft charter booking in India for urgent, oversized or time-critical freight. What to share, which aircraft fits the load and what sets the cost.',
+    label: 'Cargo Charter',
+    cluster: 'services',
+    parent: '/services',
+    nav: 'footer',
+    status: 'live',
+    index: true,
+    priority: 0.8,
+    changeFrequency: 'monthly',
+    lastModified: TODAY,
+  },
+  {
+    path: '/services/group-charter',
+    title: 'Group Aircraft Charter Booking in India',
+    description:
+      'Group aircraft booking in India: regional airliners and Boeing 737s for 50 to 189 people. Seats, airports, schedules and what sets the cost of a group charter.',
+    label: 'Group Charter',
+    cluster: 'services',
+    parent: '/services',
+    nav: 'footer',
+    status: 'live',
+    index: true,
+    priority: 0.8,
     changeFrequency: 'monthly',
     lastModified: TODAY,
   },
@@ -479,9 +509,9 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/empty-leg-charter',
-    title: 'Empty Leg Flights India: How They Work',
+    title: 'Empty Leg Private Jet & Flights Booking in India',
     description:
-      'Empty leg flights are one-way private jet trips flown to reposition an aircraft. Learn how empty legs work in India, when they save money and their limits.',
+      'Empty leg flights booking in India: one-way private jet and helicopter legs an operator flies anyway, often sold for less. How they work and how to ask for one.',
     label: 'Empty Legs',
     cluster: 'empty-leg',
     nav: 'footer',
@@ -553,9 +583,9 @@ export const ROUTES: readonly RouteEntry[] = [
   // ---------------------------------------------------------------------- chardham
   {
     path: '/chardham',
-    title: 'Private Char Dham Helicopter Charter',
+    title: 'Char Dham Yatra by Helicopter Booking',
     description:
-      'Char Dham helicopter charter with a whole private helicopter. Himalayan helipads, weather and altitude limits, positioning and routing, explained simply.',
+      'Char Dham yatra by helicopter booking: shared seats and packages on our sister site, or a private helicopter for your group. Helipads, weather and payload.',
     label: 'Char Dham',
     cluster: 'chardham',
     nav: 'footer',

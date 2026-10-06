@@ -13,9 +13,9 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
       aircraft: 'Helicopters for charter',
       book: 'Book a helicopter',
     },
-    headline: 'Helicopter Charter in India',
+    headline: 'Helicopter Charter Booking in India',
     summary:
-      'Helicopter charter flies you point to point without a runway, so it suits executives, wedding and event guests, and hill travellers going where there is no airport.',
+      'Helicopter booking in India gets you point to point without a runway, which suits executives, wedding and event guests, and hill travellers going where there is no airport.',
     definition: [
       'A helicopter earns its cost by removing the road journey. If your destination has a runway and a road, a plane and a car will usually cost less. If it has neither, the helicopter is not the luxury option. It is the only one. Think of a plant, a project site, a hill town, a venue or a ridge.',
       'Instead of an airport, a helicopter uses a landing site, and each site has its own needs. It needs a path in and out that is clear of obstacles. It needs a firm, dust-free surface and permission from whoever controls the land. If people will be nearby, it needs crowd control. A field is not a helipad until someone has confirmed all of this.',
@@ -105,6 +105,11 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
     ],
     faqs: [
       {
+        question: 'How do I book a helicopter in India?',
+        answer:
+          'Tell us where you want to take off and land, the date and how many people are flying. The landing sites are checked first, because a helicopter needs an approved helipad or site at both ends. Then you get options and a quote.',
+      },
+      {
         question: 'How much does helicopter charter cost in India?',
         answer:
           'Helicopter charter in India is usually priced on total aircraft time, at a rate set by the helicopter type, plus positioning, landing and helipad charges, crew needs, ground waiting time and taxes.',
@@ -193,9 +198,9 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
       aircraft: 'Helicopters for private charter',
       book: 'Book a private helicopter',
     },
-    headline: 'Private Helicopter Charter in India',
+    headline: 'Private Helicopter Booking in India',
     summary:
-      'Private helicopter charter means hiring a whole helicopter for one point-to-point trip, so executives, families and small groups fly on their own schedule with nobody else on board.',
+      'Private helicopter booking means hiring a whole helicopter for one point-to-point trip, so executives, families and small groups fly on their own schedule with nobody else on board.',
     definition: [
       'The key difference is between a private charter and a shuttle, or seat-based, helicopter service. On a shuttle, you buy one seat on a rotation that runs to its own timetable, with other passengers. On a private charter, the helicopter is yours. It leaves when you are ready, goes where your plan says, and waits if your day runs long.',
       'This matters most on routes where both options exist. A shuttle seat costs less but is less flexible. A private helicopter booking costs more, but you no longer depend on other people’s timings or on the rotation filling up.',
@@ -264,6 +269,11 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
     ],
     faqs: [
       {
+        question: 'Is a private helicopter booking only for my group?',
+        answer:
+          'Yes. The whole helicopter is hired for your trip, so only your group is on board and the departure time is set around you, within the limits the weather and the operator allow.',
+      },
+      {
         question: 'What is the difference between a private helicopter charter and a shuttle seat?',
         answer:
           'A private helicopter charter gives you the whole helicopter on your schedule, while a shuttle seat is one place on a rotation that runs to its own timetable with other passengers.',
@@ -323,9 +333,9 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
       aircraft: 'Helicopters for rent',
       book: 'Rent a helicopter',
     },
-    headline: 'Helicopter Rental in India',
+    headline: 'Helicopter Rental & Booking in India',
     summary:
-      'Helicopter rental means hiring a helicopter and crew for a block of time, not one journey, which suits filming, surveys, events and multi-site days where plans change.',
+      'Helicopter rental means hiring a helicopter and its crew for a block of time rather than one journey. It suits filming, surveys, events and multi-site days where plans change.',
     definition: [
       'Helicopter rental and charter are the same basic deal: a helicopter with its crew, hired by one party. The difference is how the day is priced. A point-to-point charter is quoted for one journey. A rental is quoted for a block of time when the helicopter is on hire to you, and your plan can change within it.',
       'This suits surveys, filming, inspections, events and days with several sites. On these jobs the helicopter lands, waits, moves, and lands again. The full flight plan is often not known when you book. Hourly helicopter hire is built for that kind of day.',
@@ -398,6 +408,11 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
       },
     ],
     faqs: [
+      {
+        question: 'How do I book a helicopter on rent for a day?',
+        answer:
+          'Share the date, the area you will fly in, the sites you expect to use and roughly how many hours of flying you need. The rental is then quoted as a block of time, with waiting and positioning shown separately.',
+      },
       {
         question: 'What is the difference between helicopter rental and helicopter charter?',
         answer:
@@ -601,9 +616,9 @@ export const HELICOPTER_SERVICES: readonly Service[] = [
       what: 'What is a wedding helicopter?',
       book: 'Book a wedding helicopter',
     },
-    headline: 'Wedding Helicopter Booking in India',
+    headline: 'Helicopter for Wedding Booking in India',
     summary:
-      'A wedding helicopter in India is a private helicopter hired for the couple’s arrival, a flower shower or guest transfers, flown to a venue site approved for landing.',
+      'A helicopter for a wedding in India is a private helicopter booked for the couple’s arrival, a flower shower or guest transfers, flown to a venue site approved for landing.',
     definition: [
       'A wedding helicopter is hired for a day, or part of one, for the moments that need it: the couple arriving or leaving, a flower shower over the ceremony, or moving guests between a city airport and a venue far from it.',
       'The venue decides almost everything. The helicopter needs an open area large enough to land safely, with a clear path in and out, free of wires, trees and loose material. Crowds must be kept well back while it lands and takes off.',

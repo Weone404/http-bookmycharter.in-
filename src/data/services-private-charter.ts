@@ -20,9 +20,9 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
     headings: {
       book: 'Book a private charter',
     },
-    headline: 'Private Charter Flights in India',
+    headline: 'Private Charter Booking in India',
     summary:
-      'Private charter means hiring a whole aircraft for one trip, so companies, groups and busy travellers choose the route, the departure time and who flies, not an airline.',
+      'Private charter booking means you hire a whole aircraft for one trip, so your group picks the route, the departure time and who is on board, not an airline.',
     definition: [
       'A private charter is one flight arranged for one party. You are not buying seats on a flight that would run anyway. The aircraft, the crew and the schedule exist for your trip and nobody else’s. Almost everything else about charter follows from that.',
       'When you charter a plane, it leaves when you are ready, not at a published time. It can use airports that airlines do not serve. And you pay for the aircraft, not per person. A jet that seats eight costs about the same whether two people board or eight. That is why the cost per person changes so sharply with group size.',
@@ -111,6 +111,14 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
     ],
     faqs: [
       {
+        question: 'How do I book a private charter in India?',
+        answer:
+          'Send the route, the date and how many people are flying. That is enough to check which aircraft can use both airports and to come back with options, each with a quote that lists what is included.',
+        elaboration: [
+          'Exact timings, the return date and baggage can follow later. You choose an option before anything is confirmed.',
+        ],
+      },
+      {
         question: 'What is the difference between a private charter and a first-class ticket?',
         answer:
           'A first-class ticket buys a better seat on a flight that runs to an airline’s schedule and route, while a private charter buys the whole aircraft, so the schedule and route are yours.',
@@ -175,12 +183,13 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
     name: 'Private Jet Charter',
     keyword: 'private jet charter',
     headings: {
+      quote: 'Get a private jet quote',
       aircraft: 'Private jets for charter',
       book: 'Book a private jet',
     },
-    headline: 'Private Jet Charter in India',
+    headline: 'Private Jet Charter Booking in India',
     summary:
-      'Private jet charter means hiring a whole jet for your trip, best for executives and groups of four to twelve on flights of about two hours or more.',
+      'Private jet booking means renting a whole jet for your trip. It makes most sense for groups of four to twelve on flights of about two hours or more.',
     definition: [
       'A private jet charter is the hire of a whole jet (an aircraft with turbofan engines). Compared with a turboprop, you pay for height and speed. Jets fly higher, above most weather, and much faster. On a short flight, most of that speed advantage is lost in the climb and descent. On a long flight, it adds up to hours saved.',
       'Jets are grouped by cabin size, not by brand, and each class suits different trips. A light jet carries four to six people on one-to-three-hour flights, but you cannot stand up in the cabin. A midsize jet adds standing height and range. A large-cabin jet is built for flights long enough that you will really work or sleep on board. Ultra-long-range jets exist to remove the fuel stop on intercontinental trips.',
@@ -257,6 +266,16 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
     ],
     faqs: [
       {
+        question: 'How do I book a private jet in India?',
+        answer:
+          'Share the route, the date and the number of passengers. You get jet options that can use both airports, each quoted with positioning, airport charges and taxes shown, so two options can be compared line by line.',
+      },
+      {
+        question: 'Can I rent a private jet in India?',
+        answer:
+          'Yes. Renting a private jet in India is the same thing as chartering one: you hire the whole jet and its crew for your trip, and the price is built from flying hours, positioning, airport charges and taxes, not from seats.',
+      },
+      {
         question: 'How much does a private jet charter cost in India?',
         answer:
           'Private jet charter cost in India depends mainly on the cabin class, total block hours, positioning the jet to your departure airport, landing and handling charges at each stop, crew duty needs, waiting time and taxes.',
@@ -315,11 +334,11 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
     name: 'Aircraft Charter',
     keyword: 'aircraft charter',
     headings: {
-      book: 'Book an aircraft charter',
+      book: 'Book a private aircraft charter',
     },
-    headline: 'Aircraft Charter in India',
+    headline: 'Private Aircraft Charter Booking in India',
     summary:
-      'Aircraft charter means hiring any type of aircraft for your trip, not just a jet, and for companies and groups on many Indian routes, a turboprop is the more sensible choice.',
+      'Private aircraft charter booking means hiring any type of aircraft for your trip, not only a jet. On many Indian routes a turboprop is the more sensible choice for companies and groups.',
     definition: [
       'Charter does not only mean jets. Turboprops, single-engine utility aircraft and regional airliners can all be chartered, and each one is the right answer to a different need. If you start from the aircraft instead of the trip, you can end up paying for things you never use.',
       'Turboprop charter wins on short flights and difficult runways. On flights under about an hour, a jet spends most of the trip climbing and descending. It never reaches the cruise where it is efficient. So a turboprop often arrives at a similar time for much less. Many regional Indian airfields also have runway lengths, surfaces or landing aids that rule out jets completely.',
@@ -388,6 +407,11 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
     ],
     faqs: [
       {
+        question: 'What do I need to share to book a private aircraft charter?',
+        answer:
+          'The departure and arrival airports or towns, the date, the number of passengers and roughly how much baggage. With those four, any aircraft that cannot use the airfield or carry the load is ruled out before price comes up.',
+      },
+      {
         question: 'When is a turboprop better than a jet?',
         answer:
           'A turboprop is better on flights under about an hour and at airfields whose runway or facilities rule out jets, because in both cases it arrives at a similar time for less money.',
@@ -412,6 +436,11 @@ export const PRIVATE_CHARTER_SERVICES: readonly Service[] = [
       },
     ],
     related: [
+      {
+        label: 'Group Charter',
+        href: '/services/group-charter',
+        description: 'Airliners for 50 to 189 people',
+      },
       {
         label: 'Turboprops for Charter',
         href: '/aircraft/turboprops',

@@ -59,7 +59,9 @@ No cross-domain canonicals — that would deindex one of them.
 /services/
     corporate-charter/
     wedding-charter/
-    medical-charter/
+    air-ambulance/
+    cargo-charter/
+    group-charter/
     aerial-photography-and-film/
     aerial-flower-dropping/
     special-events/

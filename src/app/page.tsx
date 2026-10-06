@@ -8,7 +8,7 @@ import { PUBLISHED_AIRCRAFT } from '@/data/aircraft';
 import { classFits, formatKm, greatCircleKm } from '@/lib/route-math';
 import { getRoute } from '@/lib/routes';
 import { whatsappLink } from '@/lib/site';
-import { HOME_SERVICES, HOW_IT_WORKS, PRICING_FACTORS } from '@/data/home';
+import { HOME_MORE_SERVICES, HOME_SERVICES, HOW_IT_WORKS, PRICING_FACTORS } from '@/data/home';
 import { FleetCarousel } from '@/components/fleet/FleetCarousel';
 import { fleetClasses } from '@/data/fleet-classes';
 import { HOME_FAQS } from '@/data/faqs';
@@ -144,6 +144,20 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+        <nav aria-label="More charter services" className="mt-6">
+          <ul className="flex flex-wrap gap-2">
+            {HOME_MORE_SERVICES.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--color-hairline)] bg-[var(--color-ivory)] px-4 py-2 text-[length:var(--text-small)] font-medium transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent-strong)]"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </Section>
 
       {/* ------------------------------------------------------ NEAR YOU

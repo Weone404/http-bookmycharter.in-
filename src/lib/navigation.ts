@@ -45,6 +45,16 @@ export const HEADER_SERVICES: readonly NavLink[] = [
 /** Everything else a visitor looks for, one click behind "More". */
 export const MORE_GROUPS: readonly NavGroup[] = [
   {
+    heading: 'Services',
+    links: [
+      link('/services/air-ambulance'),
+      link('/services/cargo-charter'),
+      link('/services/group-charter'),
+      link('/helicopter-charter/helicopter-rental'),
+      link('/helicopter-charter/wedding-helicopter', 'Wedding Helicopter'),
+    ],
+  },
+  {
     heading: 'Aircraft',
     links: [
       link('/aircraft', 'All aircraft'),

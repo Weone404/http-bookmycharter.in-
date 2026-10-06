@@ -21,18 +21,24 @@ import type { InternalLink, Path } from '@/types/common';
 export interface ChardhamPage {
   readonly path: Path;
   readonly title: string;
+  /** The subject in section headings, when the title is a booking phrase. */
+  readonly topic?: string;
   readonly summary: string;
   readonly body: readonly string[];
   readonly constraints: readonly string[];
   readonly faqs: readonly Faq[];
   readonly related: readonly InternalLink[];
+  /** Shows the two booking routes (sister-site seats, or a private charter here) under the intro. */
+  readonly bookingChoice?: boolean;
 }
 
 export const CHARDHAM_HUB: ChardhamPage = {
   path: '/chardham',
-  title: 'Char Dham Helicopter Charter',
+  title: 'Char Dham Yatra by Helicopter Booking',
+  topic: 'Char Dham helicopter charter',
   summary:
-    'A Char Dham helicopter charter means you hire the whole helicopter and its schedule, not a shuttle seat, and the flying is limited mainly by altitude, weather and the helipads.',
+    'A Char Dham yatra by helicopter can be booked two ways: a shared seat or package on our sister site, or a private helicopter charter for your own group, which this page covers. Altitude, weather and the helipads limit both.',
+  bookingChoice: true,
   body: [
     'There are two ways to fly to the Garhwal shrines, and they are different products. A shuttle seat is one place on a helicopter that runs to its own timetable. It carries other passengers and leaves when it is ready. A private helicopter charter gives you the whole aircraft. It leaves when your group is ready, flies your route and waits if your day runs long. If you are planning a Char Dham yatra by helicopter for your own group, this page is about the second option.',
     'The hard part of the flying is the air, not the distance. Air gets thinner as height and temperature rise. Pilots call this density altitude (thin air at height). Thin air cuts the lift from the rotor and the power from the engine at the same time. So a helicopter that lifts a full load easily at dawn from a valley floor may not lift the same load from a mountain helipad in the afternoon. That is why mountain flights leave early, and why payload (the weight of passengers and bags) is agreed carefully before the day. It is also why the helicopter chosen for this terrain is often not the most comfortable one available.',
@@ -48,6 +54,11 @@ export const CHARDHAM_HUB: ChardhamPage = {
     'The shrines are seasonal, and opening and closing dates are announced by the temple authorities, not by any operator',
   ],
   faqs: [
+    {
+      question: 'How do I book a Char Dham yatra by helicopter?',
+      answer:
+        'Shared seats and yatra packages are booked on our sister site, Book My CharDham (bookmychardham.in). To hire a whole helicopter for your own group and schedule, request a private charter quote on this page.',
+    },
     {
       question: 'What is the difference between a Char Dham helicopter charter and a shuttle seat?',
       answer:

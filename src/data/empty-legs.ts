@@ -66,6 +66,11 @@ export const EMPTY_LEG_FAQS: readonly Faq[] = [
     ],
   },
   {
+    question: 'How do I book an empty leg private jet?',
+    answer:
+      'Register the direction you want to fly, the dates you could travel and the number of passengers. When a matching empty leg comes up you get the aircraft, the timing and the price, and the flight is yours only once the operator confirms it.',
+  },
+  {
     question: 'Can I change the route or date of an empty leg?',
     answer:
       'Usually not, because the route and date belong to the original trip, and a real change turns it back into a normal charter with normal pricing.',

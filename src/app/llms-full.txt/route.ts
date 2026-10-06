@@ -26,7 +26,7 @@ export function GET() {
     '',
     `${SITE.name}, ${ADDRESS.locality}, ${ADDRESS.region}, India. Phone and WhatsApp: ${CONTACT.phoneDisplay}. Email: ${CONTACT.email}. Website: ${SITE.url}`,
     'Charter prices are quoted per trip; the site publishes no fixed prices. Flying times on the site are estimates from a stated rule (straight-line distance plus 10%, divided by typical cruise speed, plus 25 minutes), not schedules.',
-    `Coverage: pages for ${totals.states} states and union territories, ${totals.districts} districts, ${totals.pins} pincodes and ${totals.areas} localities, each with its nearest airports (${absoluteUrl('/charter')}).`,
+    `Coverage: pages for ${totals.states} states and union territories and ${totals.districts} districts, each with its nearest airports, plus a search covering ${totals.pins} pincodes and ${totals.areas} localities (${absoluteUrl('/charter')}).`,
     '',
     '## Common questions',
     '',

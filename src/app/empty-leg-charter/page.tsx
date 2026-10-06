@@ -33,8 +33,8 @@ export default function EmptyLegPage() {
       <Section ground="ivory" width="wide" className="pb-0">
         <PageIntro
           path={PATH}
-          title="Empty Leg Flights in India"
-          summary="Empty leg flights in India are charter aircraft flying without passengers, out to collect a client or back to base afterwards, which an operator may sell for less because it flies anyway."
+          title="Empty Leg Flights Booking in India"
+          summary="Empty leg flights are private jets and other charter aircraft flying without passengers, out to collect a client or back to base afterwards. Because the flight happens anyway, an operator may sell an empty leg private jet for less than a normal charter."
           action={<HeroBooking heading="Request an empty leg or one-way charter quote" />}
         />
       </Section>
