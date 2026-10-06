@@ -7,6 +7,8 @@ import { HOME_FAQS } from '@/data/faqs';
 import { INSIGHTS } from '@/data/insights';
 import { classFits, formatKm, greatCircleKm } from '@/lib/route-math';
 import { totals } from '@/lib/areas';
+import { CHARDHAM_HUB, KEDARNATH_PAGE } from '@/data/chardham';
+import { EMPTY_LEG_EXPLAINER, EMPTY_LEG_FAQS } from '@/data/empty-legs';
 
 /**
  * /llms-full.txt — the site's substance as one plain-text file for AI
@@ -26,7 +28,7 @@ export function GET() {
     '',
     `${SITE.name}, ${ADDRESS.locality}, ${ADDRESS.region}, India. Phone and WhatsApp: ${CONTACT.phoneDisplay}. Email: ${CONTACT.email}. Website: ${SITE.url}`,
     'Charter prices are quoted per trip; the site publishes no fixed prices. Flying times on the site are estimates from a stated rule (straight-line distance plus 10%, divided by typical cruise speed, plus 25 minutes), not schedules.',
-    `Coverage: pages for ${totals.states} states and union territories and ${totals.districts} districts, each with its nearest airports, plus a search covering ${totals.pins} pincodes and ${totals.areas} localities (${absoluteUrl('/charter')}).`,
+    `Coverage: pages for ${totals.states} states and union territories and ${totals.districts} districts, each with its nearest airports, plus a search covering ${totals.pins.toLocaleString('en-IN')} pincodes and ${totals.areas.toLocaleString('en-IN')} localities (${absoluteUrl('/charter')}).`,
     '',
     '## Common questions',
     '',
@@ -38,6 +40,16 @@ export function GET() {
     out.push(...s.definition.flatMap((p) => [p, '']));
     out.push(...s.faqs.flatMap((f) => faq(f.question, f.answer)));
   }
+
+  for (const c of [CHARDHAM_HUB, KEDARNATH_PAGE]) {
+    out.push(`## ${c.title}`, '', `URL: ${absoluteUrl(c.path)}`, '', c.summary, '');
+    out.push(...c.body.flatMap((p) => [p, '']));
+    out.push(...c.faqs.flatMap((f) => faq(f.question, f.answer)));
+  }
+
+  out.push('## Empty Leg Private Jet & Flights Booking in India', '', `URL: ${absoluteUrl('/empty-leg-charter')}`, '');
+  out.push(...EMPTY_LEG_EXPLAINER.flatMap((p) => [p, '']));
+  out.push(...EMPTY_LEG_FAQS.flatMap((f) => faq(f.question, f.answer)));
 
   for (const d of DESTINATION_PAGES) {
     out.push(`## ${d.title}`, '', `URL: ${absoluteUrl(d.canonical)}`, '', d.summary, '');
