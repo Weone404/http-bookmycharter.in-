@@ -68,7 +68,7 @@ export const SISTER_SITE = {
 } as const;
 
 /** Social profiles for `sameAs`. Empty until real profiles are confirmed (A6). */
-export const SOCIAL: readonly string[] = [];
+export const SOCIAL: readonly string[] = ['https://www.linkedin.com/company/bookmycharter'];
 
 /** Format an INR figure the Indian way. */
 export function formatInr(value: number): string {

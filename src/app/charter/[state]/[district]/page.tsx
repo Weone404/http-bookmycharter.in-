@@ -87,6 +87,7 @@ export async function generateMetadata({
       `${base}.`,
     ]),
     path: districtHref(state, district),
+    index: false,
   });
 }
 

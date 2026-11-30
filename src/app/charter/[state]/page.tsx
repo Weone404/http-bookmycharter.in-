@@ -46,6 +46,10 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
     ...title(state.name),
     description: withNames.length <= 160 ? withNames : `${base}. Nearest airports and a quote.`.slice(0, 160),
     path: stateHref(state),
+    // Template area pages stay live for visitors and the area search but are
+    // kept out of the index: hundreds of near-identical pages are what Google's
+    // scaled-content policy targets. Rich city pages carry the ranking instead.
+    index: false,
   });
 }
 

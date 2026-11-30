@@ -87,7 +87,7 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/private-charter/private-jet-charter',
-    title: 'Private Jet Charter Booking & Rental in India',
+    title: 'Private Jet Charter & Rental in India',
     description:
       'Private jet booking in India: rent a whole jet for your date, route and group of four to twelve. Jet sizes, airports, positioning and cost, before you book.',
     label: 'Private Jet Charter',
@@ -511,7 +511,7 @@ export const ROUTES: readonly RouteEntry[] = [
   },
   {
     path: '/empty-leg-charter',
-    title: 'Empty Leg Private Jet & Flights Booking in India',
+    title: 'Empty Leg Private Jet Flights in India',
     description:
       'Empty leg flights booking in India: one-way private jet and helicopter legs an operator flies anyway, often sold for less. How they work and how to ask for one.',
     label: 'Empty Legs',

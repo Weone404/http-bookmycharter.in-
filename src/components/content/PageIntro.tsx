@@ -7,6 +7,11 @@ import { SITE_IMAGES, type SiteImage } from '@/data/site-images.generated';
 import { HERO_FRAMING, heroImageFor } from '@/lib/page-images';
 import { SITE_IMAGE_ALT } from '@/data/site-image-alt';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { getRoute } from '@/lib/routes';
+
+function formatUpdated(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
 
 /**
  * The opening of every non-home page: breadcrumbs, H1 and the answer-first
@@ -98,6 +103,11 @@ export function PageIntro({
           <p className="mt-5 text-[length:var(--text-lead)] text-[var(--color-ink-inverse)]/90">
             {summary}
           </p>
+          {getRoute(path)?.lastModified ? (
+            <p className="mt-4 text-[length:var(--text-micro)] uppercase tracking-[0.16em] text-[var(--color-ink-inverse)]/70">
+              Updated <time dateTime={getRoute(path)?.lastModified}>{formatUpdated(getRoute(path)?.lastModified ?? '')}</time>
+            </p>
+          ) : null}
           {children}
         </div>
         {action}
