@@ -209,7 +209,7 @@ export default async function DistrictPage({
               key={p.pin}
               id={`pin-${p.pin}`}
               data-q={`${p.pin} ${p.areas.map((a) => a[0]).join(' ')}`.toLowerCase()}
-              className="scroll-mt-24 rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-4 transition-shadow hover:shadow-[0_8px_24px_rgba(11,23,38,0.08)] target:ring-2 target:ring-[var(--color-accent)]"
+              className="scroll-mt-24 rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-4 transition-shadow hover:shadow-[0_8px_24px_rgba(18,23,30,0.08)] target:ring-2 target:ring-[var(--color-accent)]"
             >
               <h3 className="flex items-baseline justify-between gap-3">
                 <Link

@@ -72,7 +72,7 @@ export function MoreMenu({ groups }: { groups: readonly NavGroup[] }) {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute right-0 top-full mt-3 w-[46rem] max-w-[calc(100vw-2rem)] rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6 shadow-[0_18px_48px_-12px_rgba(11,23,38,0.22)]"
+        className="absolute right-0 top-full mt-3 w-[46rem] max-w-[calc(100vw-2rem)] rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] p-6 shadow-[0_18px_48px_-12px_rgba(18,23,30,0.22)]"
       >
         <div className="grid grid-cols-4 gap-6">
           {groups.map((group) => (

@@ -183,7 +183,7 @@ export function AreaSearch({ label = 'Find your area' }: { label?: string }) {
       <label htmlFor={id} className="text-[length:var(--text-micro)] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink-inverse-muted)]">
         {label}
       </label>
-      <div className="mt-3 flex scroll-mt-24 items-center gap-3 rounded-[var(--radius-pill)] border border-white/15 bg-white px-5 py-3.5 text-[#0b1726] shadow-[0_12px_40px_rgba(0,0,0,0.25)] focus-within:ring-2 focus-within:ring-[var(--color-accent)]">
+      <div className="mt-3 flex scroll-mt-24 items-center gap-3 rounded-[var(--radius-pill)] border border-white/15 bg-white px-5 py-3.5 text-[#141a22] shadow-[0_12px_40px_rgba(0,0,0,0.25)] focus-within:ring-2 focus-within:ring-[var(--color-accent)]">
         <Search className="h-5 w-5 shrink-0 text-[#4a5566]" aria-hidden="true" />
         <input
           id={id}
@@ -220,11 +220,11 @@ export function AreaSearch({ label = 'Find your area' }: { label?: string }) {
           aria-controls={listId}
           aria-autocomplete="list"
           {...(active >= 0 ? { 'aria-activedescendant': `${listId}-${active}` } : {})}
-          className="min-w-0 flex-1 bg-transparent text-[1rem] text-[#0b1726] outline-none placeholder:text-[#5b6675] focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[1rem] text-[#141a22] outline-none placeholder:text-[#5b6675] focus:outline-none"
         />
       </div>
       {showRecent ? (
-        <div className="mt-2 rounded-[var(--radius-card)] border border-[#dfe4ec] bg-white p-2 text-[#0b1726] shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
+        <div className="mt-2 rounded-[var(--radius-card)] border border-[#dfe4ec] bg-white p-2 text-[#141a22] shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
           <p className="px-3 pt-1 pb-2 text-[length:var(--text-micro)] font-semibold uppercase tracking-[0.14em] text-[#4a5566]">
             Recently viewed
           </p>
@@ -235,7 +235,7 @@ export function AreaSearch({ label = 'Find your area' }: { label?: string }) {
                   href={r.href}
                   className="flex items-center gap-3 rounded-[calc(var(--radius-card)-4px)] px-3 py-2 text-[length:var(--text-small)] font-medium hover:bg-[#eef3fb]"
                 >
-                  <History className="h-4 w-4 shrink-0 text-[#1a4fb5]" aria-hidden="true" />
+                  <History className="h-4 w-4 shrink-0 text-[#233a4f]" aria-hidden="true" />
                   {r.title}
                 </Link>
               </li>
@@ -247,7 +247,7 @@ export function AreaSearch({ label = 'Find your area' }: { label?: string }) {
         <ul
           id={listId}
           role="listbox"
-          className="mt-2 max-h-[min(26rem,60vh)] overflow-y-auto rounded-[var(--radius-card)] border border-[#dfe4ec] bg-white p-2 text-[#0b1726] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
+          className="mt-2 max-h-[min(26rem,60vh)] overflow-y-auto rounded-[var(--radius-card)] border border-[#dfe4ec] bg-white p-2 text-[#141a22] shadow-[0_24px_60px_rgba(0,0,0,0.3)]"
         >
           {results.length === 0 ? (
             <li className="px-3 py-3 text-[length:var(--text-small)] text-[#4a5566]">
@@ -263,9 +263,9 @@ export function AreaSearch({ label = 'Find your area' }: { label?: string }) {
                     i === active ? 'bg-[#eef3fb]' : ''
                   }`}
                 >
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1a4fb5]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#233a4f]" aria-hidden="true" />
                   <span className="min-w-0">
-                    <span className="block font-semibold leading-snug text-[#0b1726]">
+                    <span className="block font-semibold leading-snug text-[#141a22]">
                       {r.title}{' '}
                       {r.title.startsWith(r.pin) ? null : (
                         <span className="numeric ml-1 rounded-[var(--radius-pill)] bg-[#eef1f5] px-2 py-0.5 text-[length:var(--text-micro)] font-medium text-[#3d4757]">

@@ -3,9 +3,6 @@ import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { metadataForRoute } from '@/lib/metadata';
 import { breadcrumbSchema, faqSchema, graph, howToSchema, webPageSchema } from '@/lib/schema';
-import { AIRPORT_COUNT } from '@/lib/airport-search';
-import { PUBLISHED_AIRCRAFT } from '@/data/aircraft';
-import { classFits, formatKm, greatCircleKm } from '@/lib/route-math';
 import { getRoute } from '@/lib/routes';
 import { whatsappLink } from '@/lib/site';
 import { HOME_MORE_SERVICES, HOME_SERVICES, HOW_IT_WORKS, PRICING_FACTORS } from '@/data/home';
@@ -28,12 +25,6 @@ const PATH = '/' as const;
 export const metadata: Metadata = metadataForRoute(PATH);
 
 const WHATSAPP_MESSAGE = 'Hello, I would like to enquire about a charter.';
-
-// Facts for the opening answer, computed from the site's own data so they
-// always match the pages they summarise.
-const DEL_BOM_KM = greatCircleKm('VIDP', 'VABB');
-const DEL_BOM_JET =
-  DEL_BOM_KM === null ? null : classFits(DEL_BOM_KM).find((f) => f.id === 'midsize-jets')?.time;
 
 export default function HomePage() {
   const route = getRoute(PATH);
@@ -58,23 +49,21 @@ export default function HomePage() {
               at 390, 768, 1440 and 1920 px wide. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,23,38,0.74)_0%,rgba(11,23,38,0.8)_45%,rgba(11,23,38,0.92)_100%)] lg:bg-[linear-gradient(to_right,rgba(11,23,38,0.95)_0%,rgba(11,23,38,0.8)_42%,rgba(11,23,38,0.15)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(18,23,30,0.74)_0%,rgba(18,23,30,0.8)_45%,rgba(18,23,30,0.92)_100%)] lg:bg-[linear-gradient(to_right,rgba(18,23,30,0.95)_0%,rgba(18,23,30,0.8)_42%,rgba(18,23,30,0.15)_100%)]"
           />
         </div>
         <Container width="wide">
           <div className="relative pb-10 pt-[clamp(2.5rem,1.5rem+4vw,4.5rem)]">
-            <h1 className="max-w-[20ch] text-[length:var(--text-h1)] font-semibold leading-[1.05] tracking-[-0.02em]">
-              Private Jet &amp; Helicopter Charter in India
+            <p className="eyebrow">Private aviation across India</p>
+            <h1 className="mt-5 max-w-[16ch] text-[length:var(--text-display)] leading-[0.98]">
+              Private jet &amp; helicopter charter in India, <em className="italic text-[var(--color-accent)]">arranged around you</em>
             </h1>
-            <p className="mt-4 max-w-[54ch] text-[length:var(--text-lead)] text-[var(--color-ink-inverse)]/85">
-              Book My Charter arranges private jet and helicopter charter across India. Compare{' '}
-              {PUBLISHED_AIRCRAFT.length} aircraft types, fly from any of {AIRPORT_COUNT} airports or an
-              approved helipad, and see the nearest airport to any of{' '}
-              {totals.pins.toLocaleString('en-IN')} pincodes.
-              {DEL_BOM_KM !== null && DEL_BOM_JET
-                ? ` Delhi to Mumbai is ${formatKm(DEL_BOM_KM)}, about ${DEL_BOM_JET} by jet.`
-                : ''}{' '}
-              Share your route, date and group size below for a quote.
+            <p className="mt-6 max-w-[46ch] text-[length:var(--text-lead)] leading-relaxed text-[var(--color-ink-inverse)]/85">
+              Tell us where you&rsquo;re going and when. Our charter desk finds the aircraft that fits,
+              coordinates the airports and landing arrangements, and calls you back with options.
+            </p>
+            <p className="mt-4 text-[length:var(--text-small)] tracking-wide text-[var(--color-ink-inverse-muted)]">
+              Free quote &middot; No payment to enquire &middot; Jets, helicopters and turboprops
             </p>
 
             {/* Below the desktop breakpoint the header has no service links,

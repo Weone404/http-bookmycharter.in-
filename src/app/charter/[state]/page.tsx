@@ -108,7 +108,7 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
             <li key={d.slug} data-q={d.name.toLowerCase()}>
               <Link
                 href={districtHref(state, d)}
-                className="group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-ivory)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-[0_12px_32px_rgba(11,23,38,0.10)]"
+                className="group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-ivory)] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-[0_12px_32px_rgba(18,23,30,0.10)]"
               >
                 <span className="flex items-start justify-between gap-3">
                   <span className="font-semibold leading-snug">Charter in {d.name}</span>

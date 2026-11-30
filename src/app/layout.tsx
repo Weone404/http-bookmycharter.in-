@@ -8,7 +8,19 @@ import { SiteHeader } from '@/components/navigation/SiteHeader';
 import { SiteFooter } from '@/components/navigation/SiteFooter';
 import { Analytics } from '@/components/analytics/Analytics';
 import { MobileActionBar } from '@/components/navigation/MobileActionBar';
+import { Cormorant_Garamond, Manrope } from 'next/font/google';
+import { MotionProvider } from '@/components/motion/MotionProvider';
 import './globals.css';
+
+// Self-hosted at build time by next/font: no third-party request, no layout shift.
+const display = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-cormorant',
+});
+const sans = Manrope({ subsets: ['latin'], display: 'swap', variable: '--font-manrope' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -31,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#FFFFFF',
+  themeColor: '#F7F3EC',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -39,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
@@ -53,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Renders nothing without NEXT_PUBLIC_GA_ID. Also installs the one
             delegated listener that reads every data-track attribute. */}
         <Analytics />
+        <MotionProvider />
       </body>
     </html>
   );
