@@ -15,6 +15,11 @@ export function heroImageFor(path: string): SiteImageName {
   if (p.startsWith('/services')) return 'band-corporate';
   if (p.startsWith('/empty-leg')) return 'band-empty-legs';
   if (p.startsWith('/pricing') || p.startsWith('/how-it-works')) return 'band-planning';
+  // City pages get a picture that fits the place: mountains for the hill
+  // destinations, coastline for the sea-side cities, a jet for the rest.
+  if (/^\/destinations\/(shimla|manali|nainital|dehradun)$/.test(p)) return 'band-himalaya';
+  if (/^\/destinations\/(mumbai|chennai|goa|kochi|thiruvananthapuram|bhubaneswar)$/.test(p)) return 'band-destinations';
+  if (/^\/destinations\/[a-z-]+$/.test(p)) return 'band-private-charter';
   if (p.startsWith('/destinations') || p.startsWith('/routes')) return 'band-destinations';
   if (p.startsWith('/aircraft')) return 'band-aircraft';
   if (p.startsWith('/insights')) return 'band-insights';
