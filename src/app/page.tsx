@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { metadataForRoute } from '@/lib/metadata';
-import { breadcrumbSchema, faqSchema, graph, howToSchema, webPageSchema } from '@/lib/schema';
+import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/schema';
 import { getRoute } from '@/lib/routes';
 import { whatsappLink } from '@/lib/site';
-import { HOME_MORE_SERVICES, HOME_SERVICES, HOW_IT_WORKS, PRICING_FACTORS } from '@/data/home';
+import { HOME_MORE_SERVICES, HOME_SERVICES, PRICING_FACTORS, THREE_STEPS } from '@/data/home';
+import { CHARTER_ROUTES, routeHref } from '@/data/charter-routes';
+import { classFits, formatKm, greatCircleKm } from '@/lib/route-math';
 import { FleetCarousel } from '@/components/fleet/FleetCarousel';
 import { fleetClasses } from '@/data/fleet-classes';
 import { HOME_FAQS } from '@/data/faqs';
@@ -18,11 +20,19 @@ import { HeroBooking } from '@/components/booking/HeroBooking';
 import { HeroImage } from '@/components/home/HeroImage';
 import { SiteImageFill } from '@/components/ui/SiteImageFill';
 import { AreaSearch } from '@/components/areas/AreaSearch';
-import { totals } from '@/lib/areas';
 
 const PATH = '/' as const;
 
 export const metadata: Metadata = metadataForRoute(PATH);
+
+const SIGNATURE_SLUGS = ['delhi-to-mumbai', 'delhi-to-goa', 'delhi-to-udaipur', 'delhi-to-dehradun', 'mumbai-to-bengaluru', 'delhi-to-leh'];
+const SIGNATURE_ROUTES = SIGNATURE_SLUGS.flatMap((slug) => {
+  const r = CHARTER_ROUTES.find((x) => x.slug === slug);
+  if (!r) return [];
+  const km = greatCircleKm(r.from.icao, r.to.icao);
+  const time = km === null ? null : (classFits(km).find((f) => f.id === 'midsize-jets')?.time ?? null);
+  return [{ href: routeHref(r), from: r.from.city, to: r.to.city, km: km === null ? '' : formatKm(km), time }];
+});
 
 const WHATSAPP_MESSAGE = 'Hello, I would like to enquire about a charter.';
 
@@ -97,49 +107,89 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ----------------------------------------------------------- MANIFESTO */}
+      <Section ground="ivory" width="wide">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
+          <div>
+            <p className="eyebrow">Book My Charter</p>
+            <h2 className="mt-5 max-w-[18ch] text-[length:var(--text-display)] leading-[1]">
+              Private aviation, <em className="italic text-[var(--color-sky)]">without the noise.</em>
+            </h2>
+          </div>
+          <div className="max-w-[44ch] lg:pb-3">
+            <p className="text-[length:var(--text-lead)] leading-relaxed">
+              No queues, no fixed timetable and no hunting for the right aircraft. You tell us the
+              trip; we arrange the jet or helicopter around it.
+            </p>
+            <p className="mt-4 text-[var(--color-ink-muted)]">
+              One charter desk handles the details, from the aircraft and the airports to the
+              landing arrangements, and stays your point of contact until you land.
+            </p>
+          </div>
+        </div>
+        <hr className="gilt-rule mt-[clamp(3rem,2rem+3vw,5rem)]" />
+      </Section>
+
       {/* ------------------------------------------------------------ SERVICES
-          The five services, one click each, directly under the hero and in
-          the same order as the header. */}
-      <Section ground="surface" width="wide" className="py-[clamp(2.5rem,1.5rem+3vw,4rem)]!">
-        <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-          Charter services
-        </h2>
-        <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          One feature tile and four supporting tiles, each a full photograph
+          with the words laid over it. Same five services, same order as the
+          header, one click each. */}
+      <Section ground="ivory" width="wide" className="pt-0!">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="eyebrow">Charter services</p>
+            <h2 className="mt-4 text-[length:var(--text-h1)]">Where would you like to go?</h2>
+          </div>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1.5 text-[length:var(--text-small)] font-semibold text-[var(--color-accent)] hover:underline"
+          >
+            All services <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-10 grid gap-4 md:grid-cols-4 md:grid-rows-2">
           {HOME_SERVICES.map((service, index) => (
             <li
               key={service.href}
-              className={index === HOME_SERVICES.length - 1 ? 'col-span-2 sm:col-span-1' : ''}
+              className={index === 0 ? 'md:col-span-2 md:row-span-2' : 'md:col-span-1'}
             >
               <Link
                 href={service.href}
-                className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] transition-[border-color,box-shadow] duration-[var(--duration-fast)] hover:border-[var(--color-accent)] hover:shadow-[0_10px_30px_-12px_rgba(31,95,214,0.35)]"
+                className={`group relative flex h-full overflow-hidden rounded-[var(--radius-card)] bg-[var(--color-midnight)] text-[var(--color-ink-inverse)] ${index === 0 ? 'min-h-[26rem] md:min-h-[34rem]' : 'min-h-[16.5rem]'}`}
               >
                 <SiteImageFill
                   name={service.image}
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                  className="aspect-[3/2] transition-transform duration-[var(--duration-base)] ease-[var(--ease-flight)] group-hover:scale-[1.03]"
+                  sizes={index === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 100vw'}
+                  className="absolute! inset-0 h-full w-full transition-transform duration-[1.6s] ease-[var(--ease-flight)] group-hover:scale-[1.06]"
                 />
-                <div className="flex flex-1 flex-col p-4 sm:p-5">
-                  <h3 className="text-[1.125rem] font-semibold leading-snug">{service.title}</h3>
-                  <p className="mt-1.5 flex-1 text-[length:var(--text-small)] leading-relaxed text-[var(--color-ink-muted)]">
-                    {service.summary}
-                  </p>
-                  <ArrowRight
-                    className="mt-4 h-4 w-4 text-[var(--color-accent)] transition-transform duration-[var(--duration-fast)] group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[linear-gradient(to_top,rgba(18,23,30,0.88)_0%,rgba(18,23,30,0.35)_45%,rgba(18,23,30,0)_75%)]"
+                />
+                <span className="relative mt-auto flex w-full items-end justify-between gap-4 p-5 sm:p-7">
+                  <span>
+                    <span className={`block font-[family-name:var(--font-display)] leading-[1.05] ${index === 0 ? 'text-[length:var(--text-h1)]' : 'text-[length:var(--text-h3)]'}`}>
+                      {service.title}
+                    </span>
+                    <span className="mt-2 block max-w-[38ch] text-[length:var(--text-small)] leading-relaxed text-[var(--color-ink-inverse)]/80">
+                      {service.summary}
+                    </span>
+                  </span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/30 transition-colors duration-[var(--duration-base)] group-hover:border-[var(--color-gilt)] group-hover:bg-[var(--color-gilt)] group-hover:text-[var(--color-midnight)]">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </span>
               </Link>
             </li>
           ))}
         </ul>
-        <nav aria-label="More charter services" className="mt-6">
+        <nav aria-label="More charter services" className="mt-8">
           <ul className="flex flex-wrap gap-2">
             {HOME_MORE_SERVICES.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--color-hairline)] bg-[var(--color-ivory)] px-4 py-2 text-[length:var(--text-small)] font-medium transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent-strong)]"
+                  className="inline-flex items-center rounded-[var(--radius-pill)] border border-[var(--color-hairline-strong)] px-4 py-2 text-[length:var(--text-small)] font-medium transition-colors duration-[var(--duration-fast)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface)]"
                 >
                   {item.label}
                 </Link>
@@ -149,24 +199,117 @@ export default function HomePage() {
         </nav>
       </Section>
 
-      {/* ------------------------------------------------------ NEAR YOU
-          Any pincode or area in India, or one tap on "use my location". */}
+      {/* ---------------------------------------------------------- THREE STEPS */}
+      <Section ground="surface" width="wide" id="how-it-works">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+          <div className="max-w-[40ch]">
+            <p className="eyebrow">How it works</p>
+            <h2 className="mt-4 text-[length:var(--text-h1)]">Your trip, handled in three steps</h2>
+            <p className="mt-5 text-[var(--color-ink-muted)]">
+              It takes about a minute to send, and there&rsquo;s nothing to pay to ask. Your quote is
+              built for your exact route and date, so our desk talks you through it rather than
+              quoting a number that doesn&rsquo;t fit your trip.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/request-a-charter">
+                Start your request <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button href="/how-it-works" variant="secondary">
+                How booking works
+              </Button>
+            </div>
+          </div>
+          <ol className="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-hairline)]">
+            {THREE_STEPS.map((step, i) => (
+              <li key={step.title} className="flex items-start gap-5 bg-[var(--color-surface)] p-6 sm:gap-8 sm:p-8">
+                <span className="font-[family-name:var(--font-display)] w-12 shrink-0 text-[2.25rem] leading-none text-[var(--color-gilt)] sm:w-16 sm:text-[3rem]">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="text-[1.2rem] font-semibold">{step.title}</h3>
+                  <p className="mt-2 text-[var(--color-ink-muted)]">{step.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* ------------------------------------------------------------ AIRCRAFT */}
+      <Section
+        ground="ivory"
+        width="wide"
+        className="overflow-hidden"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-[56ch]">
+            <p className="eyebrow">The aircraft</p>
+            <h2 id="home-aircraft-heading" className="mt-4 text-[length:var(--text-h1)]">
+              Charter aircraft, chosen for the trip
+            </h2>
+            <p className="mt-4 text-[var(--color-ink-muted)]">
+              Three things decide the aircraft, in this order: where you land, how far you fly and
+              how many people are travelling. Our desk matches all three for you.
+            </p>
+          </div>
+          <Link
+            href="/aircraft"
+            className="inline-flex items-center gap-1.5 text-[length:var(--text-small)] font-semibold text-[var(--color-accent)] hover:underline"
+          >
+            Explore the showroom <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="mt-10" data-no-reveal>
+          <FleetCarousel classes={fleetClasses()} headingId="home-aircraft-heading" />
+        </div>
+      </Section>
+
+      {/* -------------------------------------------------------------- ROUTES */}
+      <Section ground="surface" width="wide">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-[56ch]">
+            <p className="eyebrow">Signature routes</p>
+            <h2 className="mt-4 text-[length:var(--text-h1)]">Popular private charter routes</h2>
+            <p className="mt-4 text-[var(--color-ink-muted)]">
+              Flying times are estimates for a midsize jet, worked out from the straight-line
+              distance between the airports plus taxi and climb.
+            </p>
+          </div>
+          <Link
+            href="/routes"
+            className="inline-flex items-center gap-1.5 text-[length:var(--text-small)] font-semibold text-[var(--color-accent)] hover:underline"
+          >
+            All routes <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-10 border-t border-[var(--color-hairline-strong)]">
+          {SIGNATURE_ROUTES.map((r) => (
+            <li key={r.href} className="border-b border-[var(--color-hairline-strong)]">
+              <Link
+                href={r.href}
+                className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 transition-colors sm:grid-cols-[1fr_8rem_13rem_auto] sm:py-6"
+              >
+                <span className="font-[family-name:var(--font-display)] text-[length:var(--text-h3)] transition-transform duration-[var(--duration-base)] ease-[var(--ease-flight)] group-hover:translate-x-2">
+                  {r.from} <span className="text-[var(--color-gilt)]">&rarr;</span> {r.to}
+                </span>
+                <span className="numeric hidden text-[var(--color-ink-muted)] sm:block">{r.km}</span>
+                <span className="numeric hidden text-[var(--color-ink-muted)] sm:block">{r.time ?? ''}</span>
+                <ArrowUpRight className="h-5 w-5 text-[var(--color-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* ------------------------------------------------------ NEAR YOU */}
       <Section ground="midnight" width="wide" id="near-you">
         <div className="grid items-end gap-8 lg:grid-cols-[1fr_minmax(0,34rem)]">
           <div>
-            <p className="text-[length:var(--text-micro)] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent-strong)]">
-              Charter near you
-            </p>
-            <h2 className="mt-3 text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-              Charter near me
-            </h2>
+            <p className="eyebrow">Charter near you</p>
+            <h2 className="mt-4 text-[length:var(--text-h1)]">Charter near me</h2>
             <p className="mt-4 max-w-[52ch] text-[var(--color-ink-inverse-muted)]">
-              Every pincode and area in India has its own page: the nearest airports, how far they
-              are, flying times to the big cities and a quote form.{' '}
-              <span className="numeric">
-                {totals.pins.toLocaleString('en-IN')} pincodes · {totals.districts} districts
-              </span>
-              .
+              Enter your pincode or area to see the nearest airports and helipads, how far they
+              are and how long the flight to major cities takes.
             </p>
             <Link
               href="/charter"
@@ -179,116 +322,38 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ------------------------------------------------------------ AIRCRAFT
-          Choose by aircraft: seats, range and cruise speed for each group,
-          computed from the fleet data — the spans across every type listed,
-          so no figure appears here that is not on a type's own row. */}
-      <Section
-        ground="ivory"
-        width="wide"
-        className="overflow-hidden py-[clamp(3rem,2rem+4vw,5.5rem)]!"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[60ch]">
-            <h2
-              id="home-aircraft-heading"
-              className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight"
-            >
-              Charter aircraft
-            </h2>
-            <p className="mt-3 text-[var(--color-ink-muted)]">
-              Three things decide the aircraft, in this order: where you land, how far you fly and
-              how many people are travelling.
-            </p>
-          </div>
-          <Link
-            href="/aircraft"
-            className="inline-flex items-center gap-1.5 text-[length:var(--text-small)] font-semibold text-[var(--color-accent-strong)] hover:underline"
-          >
-            All aircraft
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div className="mt-8">
-          <FleetCarousel classes={fleetClasses()} headingId="home-aircraft-heading" />
-        </div>
-      </Section>
-
-      {/* --------------------------------------------------------- HOW IT WORKS */}
-      <Section ground="surface" width="wide" id="how-it-works">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[60ch]">
-            <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-              How to book a charter
-            </h2>
-            <p className="mt-3 text-[var(--color-ink-muted)]">
-              Booking a private jet or helicopter takes five clear steps. Here is what happens after
-              you send an enquiry.
-            </p>
-          </div>
-          <Link
-            href="/how-it-works"
-            className="inline-flex items-center gap-1.5 text-[length:var(--text-small)] font-semibold text-[var(--color-accent-strong)] hover:underline"
-          >
-            How booking works
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-        </div>
-
-        <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {HOW_IT_WORKS.map((step) => (
-            <li
-              key={step.step}
-              className="rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-ivory)] p-4 sm:p-5"
-            >
-              <span className="numeric inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-accent)] text-[length:var(--text-small)] font-semibold text-[var(--color-on-accent)]">
-                {Number(step.step)}
-              </span>
-              <h3 className="mt-4 font-semibold leading-snug">{step.title}</h3>
-              <p className="mt-2 text-[length:var(--text-small)] leading-relaxed text-[var(--color-ink-muted)]">
-                {step.description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* -------------------------------------------------------------- PRICING */}
+      {/* -------------------------------------------------------------- PRICING
+          Answers the price question honestly without a headline figure: what
+          builds a quote, and that the desk prices the actual trip. */}
       <Section ground="ivory" width="wide" id="pricing">
-        <div className="max-w-[65ch]">
-          <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-            Private jet price in India
-          </h2>
-          {/* Answer-first: this paragraph is written to be quotable on its own. */}
-          <p className="mt-5 text-[length:var(--text-lead)]">
-            Private jet and helicopter charter cost in India depends on the aircraft type, flight
-            hours, positioning, landing and parking, ground handling, crew, waiting time and taxes.
-          </p>
-          <p className="mt-4 text-[var(--color-ink-muted)]">
-            We explain how a price is built instead of showing a headline figure. A
-            &ldquo;from&rdquo; price that leaves out positioning and handling is not a real price.
-            Here is every part of a charter quote. Any extra services you request are added on top.
-          </p>
-        </div>
-
-        <dl className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-          {PRICING_FACTORS.map((item) => (
-            <div key={item.factor}>
-              <dt className="border-t border-[var(--color-hairline-strong)] pt-4 font-semibold">
-                {item.factor}
-              </dt>
-              <dd className="mt-2 text-[length:var(--text-small)] text-[var(--color-ink-muted)]">
-                {item.explanation}
-              </dd>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <div className="max-w-[44ch]">
+            <p className="eyebrow">Your quote</p>
+            <h2 className="mt-4 text-[length:var(--text-h1)]">Private jet price in India</h2>
+            <p className="mt-5 text-[length:var(--text-lead)] leading-relaxed">
+              A private jet or helicopter charter in India is priced per trip, not per seat. The
+              aircraft, flying hours, positioning, airport charges, crew, waiting time and taxes
+              all shape it.
+            </p>
+            <p className="mt-4 text-[var(--color-ink-muted)]">
+              Because two trips are rarely alike, our charter desk prices your exact route and
+              date, then walks you through every line of the quote.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href="/request-a-charter">Get your quote</Button>
+              <Button href="/pricing" variant="secondary">What shapes the price</Button>
             </div>
-          ))}
-        </dl>
-
-        <div className="mt-10">
-          <Button href="/pricing" variant="secondary">
-            See charter pricing
-          </Button>
+          </div>
+          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {PRICING_FACTORS.map((item) => (
+              <div key={item.factor}>
+                <dt className="border-t border-[var(--color-gilt)]/50 pt-4 font-semibold">{item.factor}</dt>
+                <dd className="mt-2 text-[length:var(--text-small)] leading-relaxed text-[var(--color-ink-muted)]">
+                  {item.explanation}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </Section>
 
@@ -298,48 +363,46 @@ export default function HomePage() {
       </Section>
 
       {/* ------------------------------------------------------------ FINAL CTA */}
-      <Section ground="midnight" width="wide" className="py-[clamp(3rem,2rem+4vw,5.5rem)]!">
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div className="max-w-[46ch]">
-            <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-              Book a private jet or helicopter
+      <section className="on-dark relative isolate overflow-hidden bg-[var(--color-midnight)] text-[var(--color-ink-inverse)]">
+        <SiteImageFill name="band-request" sizes="100vw" className="absolute! inset-0 -z-10 h-full w-full opacity-45" />
+        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(18,23,30,0.94)_0%,rgba(18,23,30,0.7)_55%,rgba(18,23,30,0.4)_100%)]" />
+        <Container width="wide">
+          <div className="py-[clamp(5rem,3rem+7vw,10rem)]">
+            <p className="eyebrow">The charter desk</p>
+            <h2 className="mt-5 max-w-[16ch] text-[length:var(--text-display)] leading-[1]">
+              Speak to someone who <em className="italic text-[var(--color-gilt)]">arranges this every day.</em>
             </h2>
-            <p className="mt-4 text-[var(--color-ink-inverse-muted)]">
-              Your route, date and number of passengers is enough to start. You get aircraft options
-              with the cost broken down, not one unexplained figure.
+            <p className="mt-6 max-w-[48ch] text-[length:var(--text-lead)] text-[var(--color-ink-inverse-muted)]">
+              Share your route, date and group size. We&rsquo;ll come back with aircraft options and
+              a quote built for your trip.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Button href="/request-a-charter">
+                Request a charter <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <a
+                href={whatsappLink(WHATSAPP_MESSAGE)}
+                data-track="whatsapp_click"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] border border-current/30 px-6 py-3.5 text-sm font-semibold transition-colors hover:border-[var(--color-gilt)]"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                Chat on WhatsApp
+              </a>
+            </div>
+            <p className="mt-5 text-[length:var(--text-small)] text-[var(--color-ink-inverse-muted)]">
+              Free quote &middot; No payment to enquire
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Button href="/request-a-charter">
-              Request a Charter
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-            <a
-              href={whatsappLink(WHATSAPP_MESSAGE)}
-              data-track="whatsapp_click"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] border border-current/30 px-6 py-3.5 text-sm font-semibold hover:border-current"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              WhatsApp
-            </a>
-          </div>
-        </div>
-      </Section>
+        </Container>
+      </section>
 
       <JsonLd
         json={graph([
           webPageSchema({ name: route.title, description: route.description, path: PATH }),
           breadcrumbSchema(PATH),
           faqSchema(HOME_FAQS, PATH),
-          howToSchema({
-            name: 'How to book a private jet or helicopter charter in India',
-            description:
-              'Booking a private jet or helicopter charter takes five steps, from sharing your route to flying.',
-            steps: HOW_IT_WORKS,
-            path: PATH,
-          }),
         ])}
       />
     </>
