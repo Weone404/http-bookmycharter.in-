@@ -26,11 +26,11 @@ export default function RequestACharterPage() {
         <div className="mt-8 grid gap-14 lg:grid-cols-[1.4fr_0.8fr]">
           <div>
             <h1 className="text-[length:var(--text-h1)] font-semibold leading-[1.05] tracking-[-0.02em]">
-              Request a Charter Quote
+              Request a charter quote
             </h1>
             <p className="mt-5 max-w-[60ch] text-[length:var(--text-lead)] text-[var(--color-ink-muted)]">
-              To request a private jet or helicopter charter quote, share your route, date and
-              number of passengers. Everything else is optional and can follow later.
+              Three short steps: your trip, how you&rsquo;d like us to reach you, and where to send
+              the quote. It takes about a minute, and there&rsquo;s nothing to pay to ask.
             </p>
 
             <div className="mt-10">

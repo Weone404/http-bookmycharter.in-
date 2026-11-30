@@ -14,6 +14,7 @@ export type AnalyticsEvent =
   | 'charter_form_viewed'
   | 'charter_form_started'
   | 'charter_form_details_opened'
+  | 'charter_form_step'
   | 'charter_request_submitted'
   | 'charter_request_failed'
   | 'charter_request_unavailable'
