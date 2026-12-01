@@ -435,3 +435,14 @@ h2[class*='text-small'] {
   font-weight: 600 !important;
   letter-spacing: 0.16em !important;
 }
+
+/* Devanagari has no capitals and breaks apart when letter-spaced. */
+[lang='hi'] .eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.9rem;
+}
+[lang='hi'] h1,
+[lang='hi'] h2 {
+  letter-spacing: 0 !important;
+}

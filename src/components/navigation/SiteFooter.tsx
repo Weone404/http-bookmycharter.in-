@@ -102,6 +102,11 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link href="/hi" hrefLang="hi" lang="hi" className="hover:text-[var(--color-ink-inverse)]">
+                    हिंदी में पढ़ें
+                  </Link>
+                </li>
               </ul>
               <p className="text-[length:var(--text-micro)]">
                 © {year} {SITE.legalName}

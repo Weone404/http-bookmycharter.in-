@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { indexableRoutes } from '@/lib/routes';
 import { absoluteUrl } from '@/lib/site';
+import { HINDI_ALTERNATE, HINDI_PAGES, hindiHref } from '@/data/hindi';
 import { PUBLISHED_AIRCRAFT } from '@/data/aircraft';
 import { INSIGHTS } from '@/data/insights';
 import { CHARTER_ROUTES, routeHref } from '@/data/charter-routes';
@@ -52,6 +53,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const cities = DESTINATION_PAGES.map((d) => dated(d.canonical, 0.7));
   const helicopterCities = HELICOPTER_CITIES.map((c) => dated(helicopterCityHref(c), 0.7));
 
+  const hindi = HINDI_PAGES.map((p) => ({
+    url: absoluteUrl(hindiHref(p)),
+    lastModified: new Date('2026-12-01'),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
 
-  return [...registry, ...aircraft, ...insights, ...cities, ...routes, ...helicopterCities];
+  // English and Hindi pairs carry hreflang alternates both ways.
+  const withLanguages = <T extends { url: string }>(entry: T) => {
+    const path = entry.url.replace(absoluteUrl('/').replace(/\/$/, ''), '') || '/';
+    const hi = HINDI_ALTERNATE[path];
+    const en = Object.entries(HINDI_ALTERNATE).find(([, h]) => h === path)?.[0];
+    const pair = hi ? { en: path, hi } : en ? { en, hi: path } : null;
+    return pair
+      ? {
+          ...entry,
+          alternates: {
+            languages: {
+              'en-IN': absoluteUrl(pair.en),
+              'hi-IN': absoluteUrl(pair.hi),
+            },
+          },
+        }
+      : entry;
+  };
+
+  return [
+    ...registry,
+    ...aircraft,
+    ...insights,
+    ...cities,
+    ...routes,
+    ...helicopterCities,
+    ...hindi,
+  ].map(withLanguages);
 }

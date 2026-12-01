@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { Path } from '@/types/common';
 import { SITE, absoluteUrl } from './site';
 import { getRoute } from './routes';
+import { HINDI_ALTERNATE } from '@/data/hindi';
 
 /**
  * Default social card. A typographic card, not a photograph, because no
@@ -32,6 +33,19 @@ interface MetadataInput {
  * image has to be restated on every page or og:image silently disappears.
  * Every route builds its metadata through here for exactly that reason.
  */
+/** hreflang pairs: English page ↔ Hindi page, both ways, English as x-default. */
+function languageAlternates(path: string): Record<string, string> | undefined {
+  const hi = HINDI_ALTERNATE[path];
+  const en = Object.entries(HINDI_ALTERNATE).find(([, h]) => h === path)?.[0];
+  const pair = hi ? { en: path, hi } : en ? { en, hi: path } : null;
+  if (!pair) return undefined;
+  return {
+    'en-IN': absoluteUrl(pair.en as Path),
+    'hi-IN': absoluteUrl(pair.hi as Path),
+    'x-default': absoluteUrl(pair.en as Path),
+  };
+}
+
 export function pageMetadata({
   title,
   description,
@@ -44,7 +58,10 @@ export function pageMetadata({
   return {
     title: { absolute: brand ? `${title} | ${SITE.name}` : title },
     description,
-    alternates: { canonical: absoluteUrl(path) },
+    alternates: {
+      canonical: absoluteUrl(path),
+      ...(languageAlternates(path) ? { languages: languageAlternates(path) } : {}),
+    },
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       title,
@@ -52,7 +69,7 @@ export function pageMetadata({
       url: absoluteUrl(path),
       type: 'website',
       siteName: SITE.name,
-      locale: SITE.locale,
+      locale: path.startsWith('/hi') ? 'hi_IN' : SITE.locale,
       images: [card],
     },
     twitter: {
