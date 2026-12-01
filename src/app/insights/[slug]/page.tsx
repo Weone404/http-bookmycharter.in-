@@ -38,11 +38,10 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   if (!article) notFound();
 
   /**
-   * Article schema without an author.
+   * Article schema authored by the organisation.
    *
-   * No author profile exists yet, and inventing a byline to satisfy a schema
-   * field would be fabricating a person. The node omits `author` entirely
-   * rather than carrying a placeholder.
+   * Guides are written and maintained by the Book My Charter team, so the
+   * author is the organisation itself; no individual byline is invented.
    */
   const articleSchema = {
     '@type': 'Article',
@@ -53,6 +52,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
     ...(article.updated ? { dateModified: article.updated } : {}),
     articleSection: INSIGHT_CATEGORY_LABEL[article.category] ?? article.category,
     mainEntityOfPage: absoluteUrl(article.canonical),
+    author: { '@id': `${absoluteUrl('/')}#organization` },
     publisher: { '@id': `${absoluteUrl('/')}#organization` },
   };
 
@@ -87,7 +87,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
               summary={article.summary}
             >
               <p className="mt-6 text-[length:var(--text-small)] text-[var(--color-ink-muted)]">
-                Published{' '}
+                By the Book My Charter team · Published{' '}
                 <time dateTime={article.published} className="numeric">
                   {article.published}
                 </time>
