@@ -1,7 +1,9 @@
 import { MessageCircle, Phone } from 'lucide-react';
 import { CONTACT, whatsappLink } from '@/lib/site';
 import { classCruise } from '@/lib/route-math';
-import { QuickCharterForm, type Cruise, type QuotePreset } from './QuickCharterForm';
+import type { Cruise, QuotePreset } from './QuickCharterForm';
+import { LazyQuickForm } from './LazyQuickForm';
+import { QuickFormShell } from './QuickFormShell';
 
 /** Typical cruise speeds per aircraft choice, from the spec sheet (computed once). */
 const CRUISE: Cruise = {
@@ -35,7 +37,9 @@ export function HeroBooking({
           {heading}
         </h2>
         <div className="mt-5">
-          <QuickCharterForm cruise={CRUISE} {...(preset ? { preset } : {})} />
+          <LazyQuickForm cruise={CRUISE} {...(preset ? { preset } : {})}>
+            <QuickFormShell {...(preset ? { preset } : {})} />
+          </LazyQuickForm>
         </div>
       </div>
 
