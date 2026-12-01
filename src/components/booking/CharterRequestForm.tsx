@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone, ShieldCheck, Triang
 import type { CharterRequestErrors, SubmissionState } from '@/types/charter-request';
 import { CONTACT, whatsappLink } from '@/lib/site';
 import { track } from '@/lib/analytics';
-import { AIRPORT_COUNT } from '@/lib/airport-search';
+import { useAirports } from '@/lib/use-airports';
 import { AirportField } from './AirportField';
 import { PassengerField } from './PassengerField';
 import { DateField } from './DateField';
@@ -86,6 +86,7 @@ function tripSummary(form: HTMLFormElement | null): string {
 
 export function CharterRequestForm() {
   const [step, setStep] = useState(0);
+  const airportCount = useAirports()?.AIRPORT_COUNT;
   const [contactPref, setContactPref] = useState<'call' | 'whatsapp'>('call');
   const [waMessage, setWaMessage] = useState('Hello, I would like to request a charter.');
   const [showDetails, setShowDetails] = useState(false);
@@ -400,7 +401,7 @@ export function CharterRequestForm() {
             <FieldError id="err-pax" message={errors.passengers} />
           </div>
           <p className="text-[length:var(--text-micro)] text-[var(--color-ink-muted)] sm:col-span-2">
-            {AIRPORT_COUNT} operational Indian aerodromes are listed. Helipads and private airstrips
+            {airportCount ? `${airportCount} ` : ''}operational Indian aerodromes are listed. Helipads and private airstrips
             can be typed in directly.
           </p>
         </div>

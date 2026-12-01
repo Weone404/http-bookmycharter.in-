@@ -446,3 +446,11 @@ h2[class*='text-small'] {
 [lang='hi'] h2 {
   letter-spacing: 0 !important;
 }
+
+/* Accent words in headlines use the separately loaded italic face. */
+h1 em,
+h2 em,
+.font-display em {
+  font-family: var(--font-cormorant-italic), var(--font-display);
+  font-style: italic;
+}

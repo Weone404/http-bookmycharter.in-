@@ -19,10 +19,13 @@ export function MotionProvider() {
   // Smooth scroll: mounted once.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Touch screens scroll natively; smooth-wheel scrolling only helps a mouse
+    // or trackpad, so phones never download or run it.
+    if (window.matchMedia('(pointer: coarse)').matches) return;
     let destroyed = false;
     let lenis: { raf: (t: number) => void; destroy: () => void } | null = null;
     let frame = 0;
-    import('lenis').then(({ default: Lenis }) => {
+    const start = () => import('lenis').then(({ default: Lenis }) => {
       if (destroyed) return;
       lenis = new Lenis({ duration: 1.15, smoothWheel: true });
       const loop = (time: number) => {
@@ -31,7 +34,15 @@ export function MotionProvider() {
       };
       frame = requestAnimationFrame(loop);
     });
+    // Wait until the page is idle so it never competes with the first paint.
+    const hasIdle = typeof window.requestIdleCallback === 'function';
+    let idleId = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    if (hasIdle) idleId = window.requestIdleCallback(() => void start(), { timeout: 2500 });
+    else timer = setTimeout(() => void start(), 1500);
     return () => {
+      if (hasIdle) window.cancelIdleCallback(idleId);
+      if (timer) clearTimeout(timer);
       destroyed = true;
       cancelAnimationFrame(frame);
       lenis?.destroy();

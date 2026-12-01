@@ -2,12 +2,8 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Home, LocateFixed, MapPin, PenLine, Plane } from 'lucide-react';
-import {
-  nearestJetAirports,
-  optionByLabel,
-  searchAirports,
-  type AirportOption,
-} from '@/lib/airport-search';
+import type { AirportOption } from '@/lib/airport-search';
+import { loadAirports, useAirports } from '@/lib/use-airports';
 import { findPlaces, type Place } from '@/lib/place-lookup';
 import { popoverSide, usePopover } from '@/lib/use-popover';
 
@@ -84,7 +80,8 @@ export function AirportField({
   const [placeFor, setPlaceFor] = useState('');
 
   const typedNow = value.trim();
-  const isAirport = useMemo(() => Boolean(optionByLabel(value)), [value]);
+  const airports = useAirports();
+  const isAirport = useMemo(() => Boolean(airports?.optionByLabel(value)), [airports, value]);
   const lookPlaces = typedNow.length >= 3 && !isAirport && !typedNow.startsWith('My location');
   useEffect(() => {
     if (!lookPlaces) return;
@@ -107,14 +104,14 @@ export function AirportField({
   );
 
   const results = useMemo(
-    () => searchAirports(value, helicopter ? 4 : shownPlaces.length ? 5 : 10),
-    [value, helicopter, shownPlaces.length],
+    () => airports?.searchAirports(value, helicopter ? 4 : shownPlaces.length ? 5 : 10) ?? [],
+    [airports, value, helicopter, shownPlaces.length],
   );
 
   // For jets and turboprops, a locality or pincode becomes "the nearest
   // airports to it": two for the best match, one for the next two.
   const near = useMemo(() => {
-    if (helicopter) return [];
+    if (helicopter || !airports) return [];
     const out: { place: Place; option: AirportOption; km: number }[] = [];
     const seenPins = new Set<string>();
     const seenAirports = new Set<string>();
@@ -122,7 +119,7 @@ export function AirportField({
       if (p.lat === null || p.lon === null || seenPins.has(p.pin)) continue;
       seenPins.add(p.pin);
       // A second place only earns a row if it points to a different airport.
-      const n = nearestJetAirports(p.lat, p.lon, out.length === 0 ? 2 : 3).filter(
+      const n = airports.nearestJetAirports(p.lat, p.lon, out.length === 0 ? 2 : 3).filter(
         (x) => !seenAirports.has(x.option.id),
       );
       for (const x of n.slice(0, out.length === 0 ? 2 : 1)) {
@@ -132,7 +129,7 @@ export function AirportField({
       if (out.length >= 4) break;
     }
     return out;
-  }, [helicopter, shownPlaces]);
+  }, [airports, helicopter, shownPlaces]);
 
   // Extra rows around the airports. "Use as typed" appears once something is
   // typed that is not an airport already chosen, because a helipad, venue or
@@ -207,9 +204,12 @@ export function AirportField({
           return;
         }
         // A jet needs an airport: pick the nearest one to where they are.
-        const nearest = nearestJetAirports(latitude, longitude, 1)[0];
-        if (nearest) choose(nearest.option, `Nearest airport to you, about ${Math.round(nearest.km)} km away.`);
-        else setLocateError('No airport found near you. Type the city instead.');
+        void loadAirports().then((index) => {
+          const nearest = index.nearestJetAirports(latitude, longitude, 1)[0];
+          if (nearest) choose(nearest.option, `Nearest airport to you, about ${Math.round(nearest.km)} km away.`);
+          else setLocateError('No airport found near you. Type the city instead.');
+        });
+        return;
       },
       () => {
         setLocating(false);
@@ -309,7 +309,10 @@ export function AirportField({
             setOpen(true);
             setActive(0);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            void loadAirports();
+            setOpen(true);
+          }}
           onKeyDown={onKeyDown}
         />
 

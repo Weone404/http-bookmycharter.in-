@@ -48,10 +48,10 @@ const nextConfig = {
   poweredByHeader: false,
   trailingSlash: false,
   experimental: {
-    // Put the (small) site stylesheet in the HTML instead of a separate
-    // render-blocking request: one round trip less before first paint on a
-    // phone connection.
-    inlineCss: true,
+    // Off: the stylesheet is ~74 KB, and inlining it also copies it into the
+    // React payload, so every page carried it twice (~150 KB of HTML). As a
+    // separate, cached file it measured faster on a throttled phone profile.
+    inlineCss: false,
   },
   images: {
     formats: ['image/avif', 'image/webp'],

@@ -14,7 +14,7 @@ import { SITE_IMAGE_ALT } from '@/data/site-image-alt';
  * the three.js bundle it replaces no longer loads on the home page at all.
  */
 export function HeroImage() {
-  const common = { alt: '', fill: true, priority: true, quality: 78 } as const;
+  const common = { alt: '', fill: true, priority: true, quality: 62 } as const;
   const desktop = getImageProps({
     ...common,
     src: SITE_IMAGES['home-hero-desktop'].src,
