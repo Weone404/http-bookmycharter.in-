@@ -454,3 +454,218 @@ h2 em,
   font-family: var(--font-cormorant-italic), var(--font-display);
   font-style: italic;
 }
+
+/* ---------------------------------------------------------------------------
+   MOBILE HERO — WINDOW SEAT
+   The first screen on a phone is a private-jet cabin at the visitor's own time
+   of day. Pure CSS over the one hero image already loading; no extra assets.
+   --------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .hero-home {
+    background:
+      radial-gradient(120% 60% at 50% 22%, rgba(233, 220, 196, 0.12), transparent 62%),
+      linear-gradient(#1a2029, #0f141a 70%);
+  }
+  .hero-media {
+    position: relative;
+    padding: 1.75rem var(--spacing-gutter) 0;
+  }
+  .hero-window {
+    position: relative;
+    margin-inline: auto;
+    width: min(74vw, 330px);
+    aspect-ratio: 3 / 4;
+    border-radius: 44% / 33%;
+    overflow: hidden;
+    isolation: isolate;
+    /* Instant placeholder: a 88-byte blur of the same photo. */
+    background: #6b5a4b
+      url('data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACQAwCdASoMABIAPu1iqU2ppaQiMAgBMB2JZQCdMoACYBPSQXAAAP7p0uT+wGyD7Yd5UFjxW4x/9usMbDlETMIa8OAAAA==')
+      center / cover;
+    /* Bezel as borders (cheap to paint) instead of stacked shadows. */
+    border: 9px solid #222a34;
+    outline: 12px solid #161c23;
+    outline-offset: 0;
+    box-shadow: 0 0 0 1px rgba(233, 220, 196, 0.25);
+  }
+  .hero-window img {
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.16);
+    transition: transform 0.45s ease-out;
+    object-position: 50% 30% !important;
+  }
+  .window-tint,
+  .window-glare,
+  .window-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .window-tint { z-index: 1; opacity: 0.7; }
+  .window-glare {
+    z-index: 2;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 32%, transparent 70%, rgba(255, 255, 255, 0.06) 100%);
+  }
+  /* The window shade lifts once the page opens. */
+  .window-shade {
+    z-index: 3;
+    background:
+      linear-gradient(to bottom, transparent 92%, rgba(0, 0, 0, 0.18) 92%, rgba(0, 0, 0, 0.18) 93%, transparent 93%),
+      linear-gradient(#efe8db, #d9cfbe);
+    animation: shade-lift 1.6s 0.35s cubic-bezier(0.7, 0, 0.2, 1) forwards;
+  }
+  .window-shade::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    width: 22%;
+    height: 5px;
+    translate: -50% 0;
+    border-radius: 3px;
+    background: #b89a6a;
+  }
+  @keyframes shade-lift {
+    to { transform: translateY(-101%); }
+  }
+
+  /* Light outside follows the visitor's clock. */
+  [data-daypart='dawn'] .window-tint { background: linear-gradient(to top, rgba(255, 170, 90, 0.55), rgba(255, 225, 170, 0.15)); }
+  [data-daypart='day'] .window-tint { background: linear-gradient(to bottom, rgba(110, 165, 225, 0.35), transparent 60%); }
+  [data-daypart='dusk'] .window-tint { background: linear-gradient(to top, rgba(255, 115, 55, 0.6), rgba(150, 90, 170, 0.3)); }
+  [data-daypart='night'] .window-tint {
+    opacity: 1;
+    background:
+      radial-gradient(1.2px 1.2px at 18% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 44% 36%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 42%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 52%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 60% 8%, #fff 50%, transparent 51%),
+      linear-gradient(to bottom, rgba(6, 12, 30, 0.82), rgba(10, 18, 40, 0.55) 60%, rgba(40, 30, 50, 0.45));
+  }
+  [data-daypart='night'] .hero-home {
+    background:
+      radial-gradient(90% 50% at 50% 24%, rgba(255, 196, 120, 0.16), transparent 60%),
+      linear-gradient(#161b22, #0c1015 70%);
+  }
+
+  /* Split-flap departure board above the window. */
+  .flap-board {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin: 0 auto 1.6rem;
+    perspective: 400px;
+  }
+  .flap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.9rem;
+    border-radius: 3px;
+    background: linear-gradient(#11161c 0 49%, #0a0e12 51%);
+    color: #e9dcc4;
+    font: 600 0.95rem/1 var(--font-sans);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 2px 4px rgba(0, 0, 0, 0.5);
+    transform-origin: 50% 50%;
+    animation: flap-in 0.55s calc(0.9s + var(--i) * 70ms) cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+  .flap::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.7);
+  }
+  @keyframes flap-in {
+    0% { transform: rotateX(90deg); opacity: 0; }
+    60% { transform: rotateX(-18deg); opacity: 1; }
+    100% { transform: rotateX(0); opacity: 1; }
+  }
+}
+@media (min-width: 768px) {
+  .flap-board,
+  .window-tint,
+  .window-glare,
+  .window-shade { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .window-shade { display: none; }
+  .flap { animation: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   MOBILE QUOTE FORM — BOARDING PASS
+   --------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .boarding-pass {
+    position: relative;
+    border: 1px solid rgba(184, 154, 106, 0.55) !important;
+    background:
+      linear-gradient(160deg, rgba(233, 220, 196, 0.06), transparent 40%),
+      #0d1217 !important;
+    border-radius: 20px !important;
+    backdrop-filter: none !important;
+  }
+  .pass-stub {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 12px;
+    padding-bottom: 14px;
+    transform-origin: 0 100%;
+  }
+  .pass-brand {
+    font: 500 1.35rem/1 var(--font-display);
+    color: #e9dcc4;
+    letter-spacing: 0.01em;
+  }
+  .pass-kind {
+    grid-column: 1;
+    font: 600 0.62rem/1.4 var(--font-sans);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #b89a6a;
+  }
+  .pass-barcode {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 72px;
+    height: 34px;
+    opacity: 0.85;
+    background: repeating-linear-gradient(90deg, #e9dcc4 0 2px, transparent 2px 4px, #e9dcc4 4px 5px, transparent 5px 8px, #e9dcc4 8px 11px, transparent 11px 12px);
+  }
+  /* Perforated tear line with the two punched notches at its ends. */
+  .pass-perforation {
+    position: relative;
+    height: 1px;
+    margin: 0 -16px 18px;
+    background: repeating-linear-gradient(90deg, rgba(184, 154, 106, 0.7) 0 6px, transparent 6px 12px);
+  }
+  .pass-perforation::before,
+  .pass-perforation::after {
+    content: '';
+    position: absolute;
+    top: -11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #10151b;
+    border: 1px solid rgba(184, 154, 106, 0.55);
+  }
+  .pass-perforation::before { left: -11px; clip-path: inset(0 0 0 50%); }
+  .pass-perforation::after { right: -11px; clip-path: inset(0 50% 0 0); }
+  .boarding-pass.is-torn .pass-stub { animation: pass-tear 0.6s cubic-bezier(0.5, 0, 0.75, 0) forwards; }
+  @keyframes pass-tear {
+    to { transform: translate(18px, -26px) rotate(-6deg); opacity: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boarding-pass.is-torn .pass-stub { animation: none; }
+}
+@media (max-width: 767.98px) {
+  [data-daypart='day'] .hero-window img { filter: brightness(1.18) saturate(1.05) hue-rotate(-6deg); }
+  [data-daypart='dawn'] .hero-window img { filter: brightness(1.1) sepia(0.15); }
+  [data-daypart='night'] .hero-window img { filter: brightness(0.62) saturate(0.85); }
+}

@@ -18,6 +18,8 @@ import { Button } from '@/components/ui/Button';
 import { FaqSection } from '@/components/content/FaqSection';
 import { HeroBooking } from '@/components/booking/HeroBooking';
 import { HeroImage } from '@/components/home/HeroImage';
+import { FlapBoard } from '@/components/home/FlapBoard';
+import { WindowTilt } from '@/components/home/WindowTilt';
 import { SiteImageFill } from '@/components/ui/SiteImageFill';
 import { AreaSearch } from '@/components/areas/AreaSearch';
 
@@ -49,19 +51,26 @@ export default function HomePage() {
       {/* No overflow-hidden on the section itself: the airport list is an
           absolute popover inside the form and extends below the hero by
           design. Only the background layers are clipped, in the wrapper. */}
-      <section className="on-dark relative bg-[var(--color-midnight)] text-[var(--color-ink-inverse)]">
-        <div className="absolute inset-0 overflow-hidden">
-          <HeroImage />
-          {/* Below lg the text spans the full width over the aircraft, so the
-              scrim is even and strong enough for text anywhere on it. From lg
-              the text sits left: dark there, clear on the right where the
-              aircraft is. Measured: worst-case text contrast over the image
-              at 390, 768, 1440 and 1920 px wide. */}
+      <section className="hero-home on-dark relative bg-[var(--color-midnight)] text-[var(--color-ink-inverse)]">
+        {/* Phones: the first screen is a private-jet cabin, with the sky seen
+            through a window seat (shade lifts on load, view follows tilt, light
+            follows the visitor's local time). Tablets and desktops: the same
+            photograph full-bleed behind the text, as before. One image either
+            way; the window is styling, not a second download. */}
+        <div className="hero-media md:absolute md:inset-0 md:overflow-hidden">
+          <FlapBoard text="DEL → ANYWHERE" />
+          <div className="hero-window md:absolute md:inset-0">
+            <HeroImage />
+            <span aria-hidden="true" className="window-tint" />
+            <span aria-hidden="true" className="window-glare" />
+            <span aria-hidden="true" className="window-shade" />
+          </div>
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,rgba(18,23,30,0.74)_0%,rgba(18,23,30,0.8)_45%,rgba(18,23,30,0.92)_100%)] lg:bg-[linear-gradient(to_right,rgba(18,23,30,0.95)_0%,rgba(18,23,30,0.8)_42%,rgba(18,23,30,0.15)_100%)]"
+            className="hero-scrim pointer-events-none absolute inset-0 hidden md:block bg-[linear-gradient(to_bottom,rgba(18,23,30,0.74)_0%,rgba(18,23,30,0.8)_45%,rgba(18,23,30,0.92)_100%)] lg:bg-[linear-gradient(to_right,rgba(18,23,30,0.95)_0%,rgba(18,23,30,0.8)_42%,rgba(18,23,30,0.15)_100%)]"
           />
         </div>
+        <WindowTilt />
         <Container width="wide">
           <div className="relative pb-10 pt-[clamp(2.5rem,1.5rem+4vw,4.5rem)]">
             <p className="eyebrow">Private aviation across India</p>

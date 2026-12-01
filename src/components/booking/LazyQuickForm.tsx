@@ -56,6 +56,9 @@ export function LazyQuickForm({
     };
 
     const el = box.current;
+    // Sending the request tears the boarding-pass stub away (phones).
+    const onSubmit = () => el?.closest('.boarding-pass')?.classList.add('is-torn');
+    el?.addEventListener('submit', onSubmit, true);
     const onInteract = (event: Event) => upgrade(event);
     el?.addEventListener('pointerdown', onInteract, { once: true });
     el?.addEventListener('focusin', onInteract, { once: true });
@@ -70,6 +73,7 @@ export function LazyQuickForm({
 
     return () => {
       done = true;
+      el?.removeEventListener('submit', onSubmit, true);
       el?.removeEventListener('pointerdown', onInteract);
       el?.removeEventListener('focusin', onInteract);
       window.removeEventListener('load', schedule);

@@ -16,6 +16,16 @@ import { usePathname } from 'next/navigation';
 export function MotionProvider() {
   const pathname = usePathname();
 
+  // Offline-ready repeat visits: register the service worker once the page
+  // has loaded, in production only, so it never competes with first paint.
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
+    const register = () => void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+    return () => window.removeEventListener('load', register);
+  }, []);
+
   // Smooth scroll: mounted once.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;

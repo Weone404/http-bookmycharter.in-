@@ -60,7 +60,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${displayItalic.variable} ${sans.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${display.variable} ${displayItalic.variable} ${sans.variable}`}>
+      <head>
+        {/* Sets the time of day before first paint, so the hero's light
+            matches the visitor's own clock with no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var h=new Date().getHours();document.documentElement.dataset.daypart=h>=5&&h<8?'dawn':h>=8&&h<16?'day':h>=16&&h<19?'dusk':'night'})()",
+          }}
+        />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
