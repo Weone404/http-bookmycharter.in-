@@ -7,6 +7,11 @@ import { SITE_IMAGES, type SiteImage } from '@/data/site-images.generated';
 import { HERO_FRAMING, heroImageFor } from '@/lib/page-images';
 import { SITE_IMAGE_ALT } from '@/data/site-image-alt';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { getRoute } from '@/lib/routes';
+
+function formatUpdated(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
 
 /**
  * The opening of every non-home page: breadcrumbs, H1 and the answer-first
@@ -63,7 +68,10 @@ export function PageIntro({
           From lg the picture fills the hero behind left-aligned text. */}
       {/* The picture is clipped here, not on the hero, so the airport and date
           pickers in the hero can open past its bottom edge. */}
-      <div className="absolute inset-x-0 top-0 -z-10 h-[58vw] overflow-hidden lg:inset-0 lg:h-auto">
+      {/* Phones (under 768px): the picture sits in a private-jet cabin window,
+          like the home page, with the text on the cabin wall below. */}
+      <div className="intro-media absolute inset-x-0 top-0 -z-10 h-[58vw] overflow-hidden lg:inset-0 lg:h-auto">
+        <div className="intro-window absolute inset-0">
         <Image
           src={image.src}
           alt={picture ? `Illustration of the ${title}` : SITE_IMAGE_ALT[name]}
@@ -77,12 +85,16 @@ export function PageIntro({
             ...(framing.mirror ? { transform: 'scaleX(-1)' } : {}),
           }}
         />
+          <span aria-hidden="true" className="window-tint" />
+          <span aria-hidden="true" className="window-glare" />
+          <span aria-hidden="true" className="window-shade" />
+        </div>
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(11,23,38,0.1)_0%,rgba(11,23,38,0.3)_35%,rgba(11,23,38,0.8)_68%,rgba(11,23,38,1)_100%)] lg:bg-[linear-gradient(to_right,rgba(11,23,38,0.94)_0%,rgba(11,23,38,0.86)_40%,rgba(11,23,38,0.3)_72%,rgba(11,23,38,0.05)_100%)]"
+          className="intro-scrim absolute inset-0 bg-[linear-gradient(to_bottom,rgba(18,23,30,0.1)_0%,rgba(18,23,30,0.3)_35%,rgba(18,23,30,0.8)_68%,rgba(18,23,30,1)_100%)] lg:bg-[linear-gradient(to_right,rgba(18,23,30,0.94)_0%,rgba(18,23,30,0.86)_40%,rgba(18,23,30,0.3)_72%,rgba(18,23,30,0.05)_100%)]"
         />
       </div>
-      <div className="page-hero-inner px-[var(--frame-left)] pb-[var(--hero-pad-bottom)] pt-[calc(58vw-3.25rem)] lg:pt-[clamp(1.75rem,1rem+3vw,3.5rem)]">
+      <div className="page-hero-inner relative px-[var(--frame-left)] pb-[var(--hero-pad-bottom)] pt-[calc(58vw-3.25rem)] lg:pt-[clamp(1.75rem,1rem+3vw,3.5rem)]">
         <div className="max-w-[60ch]">
           <Breadcrumbs path={path} {...(dynamic ? { dynamic } : {})} />
           {eyebrow ? (
@@ -98,6 +110,11 @@ export function PageIntro({
           <p className="mt-5 text-[length:var(--text-lead)] text-[var(--color-ink-inverse)]/90">
             {summary}
           </p>
+          {getRoute(path)?.lastModified ? (
+            <p className="mt-4 text-[length:var(--text-micro)] uppercase tracking-[0.16em] text-[var(--color-ink-inverse)]/70">
+              Updated <time dateTime={getRoute(path)?.lastModified}>{formatUpdated(getRoute(path)?.lastModified ?? '')}</time>
+            </p>
+          ) : null}
           {children}
         </div>
         {action}

@@ -8,9 +8,20 @@ export function Prose({
 }) {
   return (
     <div className={`max-w-[68ch] space-y-5 ${className}`}>
-      {paragraphs.map((paragraph) => (
-        <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-      ))}
+      {paragraphs.map((paragraph) =>
+        // A paragraph that starts with "## " is a section heading: articles
+        // use question-style headings so each answer can be quoted on its own.
+        paragraph.startsWith('## ') ? (
+          <h2
+            key={paragraph.slice(0, 48)}
+            className="pt-6 text-[length:var(--text-h2)] leading-tight first:pt-0"
+          >
+            {paragraph.slice(3)}
+          </h2>
+        ) : (
+          <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+        ),
+      )}
     </div>
   );
 }

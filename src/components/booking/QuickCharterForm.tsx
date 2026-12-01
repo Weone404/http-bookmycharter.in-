@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { ArrowLeftRight, ArrowRight, MapPin, Route } from 'lucide-react';
 import { track } from '@/lib/analytics';
-import { AIRPORT_COUNT, optionByLabel } from '@/lib/airport-search';
+import { airportsIfLoaded, useAirports } from '@/lib/use-airports';
 import { kmBetween } from '@/lib/geo';
 import { HELICOPTER_MAX_KM, flyingTime } from '@/lib/flight-time';
 import { AirportField } from './AirportField';
@@ -59,13 +59,14 @@ export interface Cruise {
 
 type End = { label: string; lat: number | null; lon: number | null; note?: string | null };
 const endOf = (label = ''): End => {
-  const o = optionByLabel(label);
+  const o = airportsIfLoaded()?.optionByLabel(label);
   return { label, lat: o?.lat ?? null, lon: o?.lon ?? null };
 };
 const short = (label: string) => label.split(/ — | \(|, /)[0] ?? label;
 
 export function QuickCharterForm({ preset, cruise }: { preset?: QuotePreset; cruise?: Cruise } = {}) {
   const router = useRouter();
+  const airportCount = useAirports()?.AIRPORT_COUNT;
   const [submitting, setSubmitting] = useState(false);
   const [date, setDate] = useState('');
   const [dateError, setDateError] = useState<string | undefined>(undefined);
@@ -248,7 +249,7 @@ export function QuickCharterForm({ preset, cruise }: { preset?: QuotePreset; cru
       <p className="text-[length:var(--text-micro)] text-[var(--color-ink-inverse-muted)] sm:col-span-2 xl:col-span-6">
         {helicopter
           ? 'A helicopter does not need an airport. Type any helipad, venue, farm or open ground, or use your current location. We check the landing site and permission before we confirm.'
-          : `${AIRPORT_COUNT} Indian airports are listed. A helipad or private airstrip can be typed in directly, and we will confirm the landing point with you.`}
+          : `${airportCount ? `${airportCount} ` : ''}Indian airports are listed. A helipad or private airstrip can be typed in directly, and we will confirm the landing point with you.`}
       </p>
     </form>
   );

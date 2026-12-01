@@ -215,7 +215,10 @@ for (const [file, html] of pages) {
   // 13. Meaningful server-rendered body text, so nothing depends on WebGL.
   const words = visible.replace(/\s+/g, ' ').trim().split(' ').length;
   if (!is404 && words < 120) note(`${url}: only ${words} words of server-rendered text`);
-  if (noindex && url !== '/request-a-charter' && !is404) {
+  // Template area pages (/charter/<state> and /charter/<state>/<district>) are
+  // noindex by design: they serve visitors and the area search, not Google.
+  const intendedNoindex = url === '/request-a-charter' || /^\/charter\/[^/]+(\/[^/]+)?$/.test(url);
+  if (noindex && !intendedNoindex && !is404) {
     note(`${url}: carries noindex — intended?`);
   }
 }

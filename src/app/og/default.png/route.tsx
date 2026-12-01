@@ -65,7 +65,7 @@ export function GET() {
           width: '1200px',
           height: '630px',
           background:
-            'linear-gradient(90deg, rgba(11,23,38,0.92) 0%, rgba(11,23,38,0.7) 45%, rgba(11,23,38,0) 80%)',
+            'linear-gradient(90deg, rgba(18,23,30,0.92) 0%, rgba(18,23,30,0.7) 45%, rgba(18,23,30,0) 80%)',
         }}
       />
       <div

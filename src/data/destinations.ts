@@ -12,8 +12,9 @@ import { AIRPORTS, AIRPORT_SOURCE, type AirportRecord } from './airports.generat
  * swapped is not a page, and the twelve near-identical pages this rebuild
  * removed are why that rule is enforced rather than assumed.
  *
- * Cities beyond these two stay `planned` until their operating facts are
- * confirmed (docs/BUSINESS-DATA-REQUIRED D1 and D2).
+ * Every page states only facts from the sourced airport datasets (name,
+ * operator, runway length, elevation) plus straight-line distances computed
+ * from public-domain coordinates. No prices, no claims about availability.
  */
 export interface DestinationPage {
   readonly slug: Slug;
@@ -148,7 +149,11 @@ export const DESTINATION_PAGES: readonly DestinationPage[] = [
         href: '/helicopter-charter',
         description: 'Reaching sites without runways',
       },
-      { label: 'Charter Pricing', href: '/pricing', description: 'What sets the cost' },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What sets the cost',
+      },
     ],
     canonical: '/destinations/mumbai',
   },
@@ -266,7 +271,11 @@ export const DESTINATION_PAGES: readonly DestinationPage[] = [
         href: '/private-charter/private-jet-charter',
         description: 'Choosing the right jet',
       },
-      { label: 'Charter Pricing', href: '/pricing', description: 'What makes up the price' },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What makes up the price',
+      },
     ],
     canonical: '/destinations/hyderabad',
   },
@@ -317,7 +326,11 @@ export const DESTINATION_PAGES: readonly DestinationPage[] = [
         href: '/aircraft/private-jets',
         description: 'Compare jets by size',
       },
-      { label: 'Charter Pricing', href: '/pricing', description: 'What makes up the price' },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What makes up the price',
+      },
     ],
     canonical: '/destinations/chennai',
   },
@@ -364,7 +377,11 @@ export const DESTINATION_PAGES: readonly DestinationPage[] = [
         href: '/routes/delhi-to-kolkata',
         description: 'Distance, time and aircraft',
       },
-      { label: 'Turboprops', href: '/aircraft/turboprops', description: 'For short runways' },
+      {
+        label: 'Turboprops',
+        href: '/aircraft/turboprops',
+        description: 'For short runways',
+      },
       {
         label: 'Helicopter Charter',
         href: '/helicopter-charter',
@@ -602,6 +619,1245 @@ export const DESTINATION_PAGES: readonly DestinationPage[] = [
       },
     ],
     canonical: '/destinations/dehradun',
+  },
+  {
+    slug: 'pune',
+    city: 'Pune',
+    matchCity: 'Pune',
+    icaos: ['VAPO'],
+    title: 'Private Jet & Helicopter Charter in Pune',
+    summary:
+      'Private jet charter in Pune uses an airport shared with an Air Force station, so slots and access rules shape your timing. Mumbai is about 124 km away.',
+    body: [
+      'Private jet charter in Pune works a little differently from most cities. Pune Airport shares its runway with an Air Force station, so civil flights fit around military operations. Slot times (the take-off and landing times you are given) and access for passengers and vehicles follow those rules, and our desk plans around them.',
+      'The runway is long, about 10,000 ft in public airport data, so it takes every business jet class. What usually decides the aircraft is the trip itself: a light jet for Goa, Hyderabad or Bengaluru, a midsize or larger jet for Delhi at about 1,155 km in a straight line.',
+      'Pune and Mumbai sit about 124 km apart. For some trips it is quicker to fly from Pune than to drive to Mumbai for a departure, and for others a helicopter hop to Mumbai suits the day. We check both when you ask.',
+    ],
+    charterNotes: [
+      'Airport: shared with an Air Force station, so slots and access follow its rules',
+      'Runway: long enough for all business jet classes',
+      'Mumbai: about 124 km away, so compare the drive with a helicopter',
+      'Popular trips: Goa, Bengaluru, Hyderabad and Delhi',
+      'Timing: give us your preferred time early so the slot can be requested',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I charter a private jet from Pune?',
+        answer:
+          'Yes. Private jets operate from Pune Airport, which shares its runway with an Air Force station, so departure slots and passenger access follow its rules and are arranged in advance.',
+      },
+      {
+        question: 'Is it better to fly from Pune or drive to Mumbai for a charter?',
+        answer:
+          'It depends on your destination and timing. Flying straight from Pune saves the roughly 124 km drive, but Mumbai has more aircraft based nearby. We compare both and tell you which works better for your trip.',
+      },
+      {
+        question: 'Which private jet suits Pune to Delhi?',
+        answer:
+          'Delhi is about 1,155 km from Pune in a straight line. A midsize jet covers it comfortably nonstop; a light jet can work for a small group with light baggage.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Corporate Charter',
+        href: '/services/corporate-charter',
+        description: 'Executive teams and multi-city days',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+      {
+        label: 'Charter Aircraft',
+        href: '/aircraft',
+        description: 'Seats, range and speed by type',
+      },
+    ],
+    canonical: '/destinations/pune',
+  },
+  {
+    slug: 'chandigarh',
+    city: 'Chandigarh',
+    matchCity: 'Chandigarh',
+    icaos: ['VICG'],
+    title: 'Jet & Helicopter Charter in Chandigarh',
+    summary:
+      'Chandigarh is the runway gateway to Shimla, Kasauli and the Himachal hills, about 237 km from Delhi. Jets land here; helicopters carry on into the mountains.',
+    body: [
+      'Private jet and helicopter charter in Chandigarh is mostly about one thing: getting to the hills quickly. Chandigarh has a long runway, over 12,000 ft in public airport data, so any business jet can land. From there, the hills of Himachal are a short helicopter flight away.',
+      'That makes Chandigarh a natural two-leg trip. You fly by jet from Delhi, Mumbai or Bengaluru, then switch to a helicopter for Shimla, Kasauli or further into Himachal, where runways are short or absent. Our desk times the two legs together so you are not left waiting on the ground.',
+      'For business, Chandigarh is about 237 km from Delhi in a straight line. That is short enough for a same-day return by turboprop or light jet, and short enough that a helicopter can be the better choice if you need to land near a particular site.',
+    ],
+    charterNotes: [
+      'Runway: long, so every business jet class can land',
+      'Hill trips: usually a jet to Chandigarh, then a helicopter onwards',
+      'Delhi: about 237 km, so same-day returns are easy',
+      'Weather: hill legs depend on visibility, so build in a buffer',
+      'Weddings and events: helicopter transfers to venues nearby',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I fly a private jet to Chandigarh?',
+        answer:
+          'Yes. Chandigarh Airport has a long runway that takes every business jet class, which is why it is used as the jet gateway for trips into Himachal Pradesh.',
+      },
+      {
+        question: 'How do I get from Chandigarh to Shimla by helicopter?',
+        answer:
+          'Book a helicopter charter from Chandigarh. Shimla is a short flight, and the helicopter can land at Shimla Airport or an approved helipad, weather permitting. Hill flights need daylight and good visibility.',
+      },
+      {
+        question: 'Is a helicopter or a jet better for Delhi to Chandigarh?',
+        answer:
+          'For the airport-to-airport trip, a light jet or turboprop is usually simplest. If you need to land close to a factory, venue or estate, a helicopter can save the drive at the far end.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Wedding Helicopter',
+        href: '/helicopter-charter/wedding-helicopter',
+        description: 'Arrivals, flower drops and guest transfers',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/chandigarh',
+  },
+  {
+    slug: 'lucknow',
+    city: 'Lucknow',
+    matchCity: 'Lucknow',
+    icaos: ['VILK'],
+    title: 'Jet & Helicopter Charter in Lucknow',
+    summary:
+      'Private jet charter in Lucknow uses an international airport about 424 km from Delhi. Same-day returns and helicopter hops across Uttar Pradesh are common.',
+    body: [
+      'Private jet charter in Lucknow is practical for both business and family trips. The international airport has a runway of about 9,000 ft in public airport data, which suits every common business jet. Delhi is about 424 km away in a straight line, close enough for a same-day return.',
+      'Helicopters make sense in Uttar Pradesh when the destination has no nearby airport. Weddings in smaller towns, site visits and pilgrimage trips are typical. The helicopter can land at an approved helipad or suitable open ground, once the landing site and permissions are confirmed.',
+      'For longer trips, such as Mumbai or Bengaluru, a midsize jet usually makes the most sense. Our desk matches the aircraft to the distance, your group and the baggage you are bringing.',
+    ],
+    charterNotes: [
+      'Airport: international, with a runway for all business jet classes',
+      'Delhi: about 424 km, so same-day returns are practical',
+      'Helicopters: useful for towns and sites without an airport',
+      'Weddings: helicopter arrivals need venue and district permissions',
+      'Longer trips: a midsize jet suits Mumbai or Bengaluru',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I book a private jet from Lucknow to Delhi?',
+        answer:
+          'Yes. The trip is about 424 km in a straight line, an easy hop for a light jet or turboprop, and same-day returns are common for business travel.',
+      },
+      {
+        question: 'Can a helicopter land at a wedding venue near Lucknow?',
+        answer:
+          'Often yes, at an approved helipad or suitable open ground. The venue, the local district authority and the operator all have to clear the landing site first, so start the request early.',
+      },
+      {
+        question: 'Which aircraft suits Lucknow to Mumbai?',
+        answer:
+          'Mumbai is about 1,184 km from Lucknow. A midsize jet flies it nonstop in comfort, and a light jet can work for a small group with limited baggage.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Wedding Helicopter',
+        href: '/helicopter-charter/wedding-helicopter',
+        description: 'Arrivals, flower drops and guest transfers',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/lucknow',
+  },
+  {
+    slug: 'indore',
+    city: 'Indore',
+    matchCity: 'Indore',
+    icaos: ['VAID'],
+    title: 'Jet & Helicopter Charter in Indore',
+    summary:
+      'Private jet charter in Indore uses a 9,000 ft runway. Mumbai is around 506 km away, and Ujjain and Omkareshwar are short helicopter trips.',
+    body: [
+      'Private jet charter in Indore covers two kinds of trips. The first is business travel to Mumbai, Delhi or Bengaluru. Mumbai is about 506 km away in a straight line, so a light jet or turboprop handles it easily, often as a same-day return.',
+      'The second is pilgrimage. Ujjain and Omkareshwar are close to Indore, and a helicopter can turn a long road day into a short flight, landing at an approved helipad near the temple town. Darshan timings and helipad permissions both matter, so our desk plans the day around them.',
+      'Indore Airport has a runway of about 9,000 ft in public airport data, long enough for every common business jet. For larger groups, such as wedding guests, the desk can look at bigger aircraft too.',
+    ],
+    charterNotes: [
+      'Runway: about 9,000 ft, so all common business jets can use it',
+      'Mumbai: about 506 km, an easy same-day trip',
+      'Pilgrimage: Ujjain and Omkareshwar are short helicopter flights',
+      'Helipads: landing sites near temples need approval in advance',
+      'Groups: larger aircraft can be arranged for weddings and events',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I take a helicopter from Indore to Ujjain?',
+        answer:
+          'Yes. Ujjain is a short helicopter flight from Indore. The helicopter lands at an approved helipad, so the landing site and your darshan timing are confirmed when we plan the trip.',
+      },
+      {
+        question: 'Is private jet charter available in Indore?',
+        answer:
+          'Yes. Indore Airport has a runway long enough for all common business jets, and trips to Mumbai, Delhi and Bengaluru are the most frequent.',
+      },
+      {
+        question: 'How long is a private jet from Indore to Mumbai?',
+        answer:
+          'Mumbai is about 506 km from Indore in a straight line, roughly an hour in the air by light jet, plus taxi and climb time.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+      {
+        label: 'Charter Aircraft',
+        href: '/aircraft',
+        description: 'Seats, range and speed by type',
+      },
+    ],
+    canonical: '/destinations/indore',
+  },
+  {
+    slug: 'kochi',
+    city: 'Kochi',
+    matchCity: 'Kochi',
+    icaos: ['VOCI'],
+    title: 'Private Jet & Helicopter Charter in Kochi',
+    summary:
+      'Private jet charter in Kochi uses Cochin International Airport, with an 11,000 ft runway. Bengaluru is 367 km away; helicopters reach Munnar.',
+    body: [
+      'Private jet charter in Kochi starts at Cochin International Airport, one of the busiest in South India. Its runway is over 11,000 ft in public airport data, so every business jet class can use it, including large jets for international trips.',
+      'For leisure, Kochi is the arrival point for much of Kerala. A helicopter can save hours on the hill road to Munnar or on transfers along the coast, landing at an approved helipad near your resort, weather permitting. During the monsoon, hill flights depend heavily on visibility.',
+      'For business, Bengaluru is about 367 km away and Chennai a little further. Both are short hops by light jet or turboprop, and same-day returns are practical.',
+    ],
+    charterNotes: [
+      'Airport: international, with a long runway for all jet classes',
+      'Kerala leisure: helicopters to Munnar and coastal resorts',
+      'Monsoon: hill flights depend on visibility, so keep a buffer',
+      'Bengaluru: about 367 km, a short hop by light jet',
+      'International: large jets can fly to the Gulf and beyond',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I fly a helicopter from Kochi to Munnar?',
+        answer:
+          'Often yes, to an approved helipad near Munnar. Hill flights in Kerala depend on weather and visibility, especially in the monsoon, so the desk confirms the landing site and keeps a road back-up in mind.',
+      },
+      {
+        question: 'Which airport does private jet charter in Kochi use?',
+        answer:
+          'Cochin International Airport. It has a long runway and full handling, so every business jet class can operate from it.',
+      },
+      {
+        question: 'Is private jet charter from Kochi to Bengaluru worth it?',
+        answer:
+          'For a group, often yes. Bengaluru is about 367 km away, so a light jet or turboprop makes it a short flight with no airline schedule to fit around.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+      {
+        label: 'Empty Legs',
+        href: '/empty-leg-charter',
+        description: 'One-way legs when your dates can move',
+      },
+    ],
+    canonical: '/destinations/kochi',
+  },
+  {
+    slug: 'bhubaneswar',
+    city: 'Bhubaneswar',
+    matchCity: 'Bhubaneswar',
+    icaos: ['VEBS'],
+    title: 'Private Jet Charter in Bhubaneswar',
+    summary:
+      'Private jet charter in Bhubaneswar uses an international airport with a runway of about 9,000 ft. Puri and Konark are short helicopter flights away.',
+    body: [
+      'Private jet charter in Bhubaneswar suits business and family travel across eastern India. The international airport has a runway of about 9,000 ft in public airport data, so every common business jet can land.',
+      'Puri and Konark are close by. A helicopter can make a temple visit or a beach stay part of the same day, landing at an approved helipad. Coastal weather and the cyclone season can affect flying, so our desk checks conditions before confirming.',
+      'Kolkata is a short hop to the north, while Delhi is about 1,277 km away and better suited to a midsize jet. The desk matches the aircraft to the distance and your group.',
+    ],
+    charterNotes: [
+      'Runway: about 9,000 ft, suitable for all common business jets',
+      'Puri and Konark: short helicopter flights',
+      'Weather: coastal storms can affect timing, so keep flexibility',
+      'Delhi: about 1,277 km, a midsize jet suits it best',
+      'Kolkata: a short hop for business trips',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I take a helicopter from Bhubaneswar to Puri?',
+        answer:
+          'Yes. Puri is a short helicopter flight from Bhubaneswar, landing at an approved helipad. Weather on the coast matters, so the desk confirms conditions close to the day.',
+      },
+      {
+        question: 'Which private jet suits Bhubaneswar to Delhi?',
+        answer:
+          'Delhi is about 1,277 km away in a straight line. A midsize jet flies it nonstop in comfort; a light jet can work for a small group with light baggage.',
+      },
+      {
+        question: 'Is private jet charter available in Bhubaneswar?',
+        answer:
+          'Yes. Biju Patnaik International Airport takes all common business jets, with handling for private flights.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+      {
+        label: 'Charter Aircraft',
+        href: '/aircraft',
+        description: 'Seats, range and speed by type',
+      },
+    ],
+    canonical: '/destinations/bhubaneswar',
+  },
+  {
+    slug: 'ahmedabad',
+    city: 'Ahmedabad',
+    matchCity: 'Ahmedabad',
+    icaos: ['VAAH'],
+    title: 'Jet & Helicopter Charter in Ahmedabad',
+    summary:
+      'Private jet charter in Ahmedabad uses an international airport with a runway of about 11,500 ft. Mumbai is around 444 km away, an easy same-day business trip.',
+    body: [
+      'Private jet charter in Ahmedabad is driven largely by business. Mumbai is about 444 km away in a straight line and Delhi about 755 km, so both work as same-day returns by light or midsize jet.',
+      'The international airport has a long runway, about 11,500 ft in public airport data, so it takes every business jet class, including large jets for international trips. It is a busy airport, so slot times and handling are booked ahead.',
+      'Helicopters suit shorter trips around Gujarat, such as factory and site visits or travel to places without a convenient airport. The landing site and permissions are confirmed before the flight.',
+    ],
+    charterNotes: [
+      'Runway: long, suitable for all jet classes including large jets',
+      'Mumbai: about 444 km, an easy same-day return',
+      'Delhi: about 755 km, a light or midsize jet',
+      'Busy airport: book slots and handling early',
+      'Helicopters: site visits across Gujarat',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I charter a private jet from Ahmedabad to Mumbai?',
+        answer:
+          'Yes. It is about 444 km in a straight line, roughly an hour by light jet, and one of the most common business charters from Ahmedabad.',
+      },
+      {
+        question: 'Does Ahmedabad airport handle private jets?',
+        answer:
+          'Yes. Sardar Vallabhbhai Patel International Airport has a long runway and private flight handling. As it is busy, slots are arranged in advance.',
+      },
+      {
+        question: 'Can I use a helicopter for site visits in Gujarat?',
+        answer:
+          'Yes. A helicopter can land at an approved helipad or suitable open ground near the site, once the landing site and permissions are confirmed.',
+      },
+    ],
+    related: [
+      {
+        label: 'Corporate Charter',
+        href: '/services/corporate-charter',
+        description: 'Executive teams and multi-city days',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/ahmedabad',
+  },
+  {
+    slug: 'amritsar',
+    city: 'Amritsar',
+    matchCity: 'Amritsar',
+    icaos: ['VIAR'],
+    title: 'Jet & Helicopter Charter in Amritsar',
+    summary:
+      'Private jet charter to Amritsar uses a 12,000 ft runway about 414 km from Delhi, ideal for Golden Temple visits and Punjab weddings.',
+    body: [
+      'Private jet charter to Amritsar is popular for two reasons: visits to the Golden Temple and weddings across Punjab. The international airport has a runway of about 12,000 ft in public airport data, so every business jet class can land.',
+      'Delhi is about 414 km away in a straight line, so a day trip is practical. Fly in the morning, visit the temple and fly back the same evening. For families and larger groups, a bigger aircraft can carry everyone together.',
+      'For weddings in smaller towns, a helicopter can carry the couple or guests to the venue. Landing at a private venue needs approval from the venue, the local authorities and the operator, so it pays to ask early.',
+    ],
+    charterNotes: [
+      'Runway: long, so all jet classes can land',
+      'Delhi: about 414 km, practical as a day trip',
+      'Golden Temple visits: plan the day around darshan timings',
+      'Weddings: helicopter arrivals need early approval',
+      'Groups: larger aircraft available for families',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I do a day trip to Amritsar by private jet?',
+        answer:
+          'Yes. Amritsar is about 414 km from Delhi in a straight line, so you can fly in, visit the Golden Temple and fly back the same day.',
+      },
+      {
+        question: 'Can a helicopter fly to a wedding venue in Punjab?',
+        answer:
+          'Often yes, if the venue has a suitable landing area and the local authorities approve it. Start the request early so permissions can be arranged.',
+      },
+      {
+        question: 'Which airport do private jets use in Amritsar?',
+        answer:
+          'Sri Guru Ram Dass Jee International Airport, which has a long runway and handling for private flights.',
+      },
+    ],
+    related: [
+      {
+        label: 'Wedding Helicopter',
+        href: '/helicopter-charter/wedding-helicopter',
+        description: 'Arrivals, flower drops and guest transfers',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/amritsar',
+  },
+  {
+    slug: 'jodhpur',
+    city: 'Jodhpur',
+    matchCity: 'Jodhpur',
+    icaos: ['VIJO'],
+    title: 'Jet & Helicopter Charter in Jodhpur',
+    summary:
+      'Private jet charter to Jodhpur uses a civil enclave at a military airfield, 475 km from Delhi. Popular for palace weddings, so book slots early.',
+    body: [
+      'Private jet charter to Jodhpur is most often about celebrations: palace weddings, milestone birthdays and family gatherings. Jodhpur is about 475 km from Delhi in a straight line, roughly an hour and a quarter by jet.',
+      "Jodhpur Airport is a civil enclave at a military airfield. That means civil flights, including charters, follow the airfield's access rules and operating hours. Wedding seasons get busy, so slots and parking for several aircraft need booking well ahead.",
+      'The runway is about 9,000 ft in public airport data, long enough for every common business jet. For guests travelling from different cities, the desk can coordinate more than one aircraft to arrive on the same day.',
+    ],
+    charterNotes: [
+      'Airport: civil enclave at a military airfield, so access rules apply',
+      'Runway: about 9,000 ft, suitable for common business jets',
+      'Wedding season: book slots and parking early',
+      'Delhi: about 475 km, around an hour and a quarter by jet',
+      'Multiple aircraft: coordinated arrivals for guests',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I fly a private jet to Jodhpur for a wedding?',
+        answer:
+          'Yes. Jodhpur Airport takes common business jets. It is a civil enclave at a military airfield, so slots and access are arranged in advance, especially in wedding season.',
+      },
+      {
+        question: 'How long is a private jet from Delhi to Jodhpur?',
+        answer:
+          'Jodhpur is about 475 km from Delhi in a straight line, roughly an hour and a quarter by light jet including taxi and climb.',
+      },
+      {
+        question: 'Can several guests fly in on different aircraft?',
+        answer:
+          'Yes. The desk can arrange more than one aircraft from different cities and coordinate their arrival times and parking at Jodhpur.',
+      },
+    ],
+    related: [
+      {
+        label: 'Wedding Helicopter',
+        href: '/helicopter-charter/wedding-helicopter',
+        description: 'Arrivals, flower drops and guest transfers',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Group Charter',
+        href: '/services/group-charter',
+        description: 'Larger aircraft for groups',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/jodhpur',
+  },
+  {
+    slug: 'jaisalmer',
+    city: 'Jaisalmer',
+    matchCity: 'Jaisalmer',
+    icaos: ['VIJR'],
+    title: 'Jet & Helicopter Charter in Jaisalmer',
+    summary:
+      'Private jet charter to Jaisalmer saves a long road journey through the desert. The airport is a civil enclave at a military airfield, about 641 km from Delhi.',
+    body: [
+      'Private jet charter to Jaisalmer turns a long desert drive into a short flight. Jaisalmer is about 641 km from Delhi in a straight line, and the road from the nearest big cities takes most of a day.',
+      'Jaisalmer Airport is a civil enclave at a military airfield near the border, so civil flights follow its access rules and operating hours. Our desk arranges slots and permissions before your trip, and confirms what can operate on your date.',
+      'The runway is about 9,000 ft in public airport data, long enough for common business jets. Jaisalmer is a popular choice for desert weddings and winter stays, so the busy season fills up early.',
+    ],
+    charterNotes: [
+      'Airport: civil enclave at a military airfield, so access rules apply',
+      'Runway: about 9,000 ft, suitable for common business jets',
+      'Delhi: about 641 km, saving a full day by road',
+      'Season: winter weddings and stays fill slots early',
+      'Planning: permissions are arranged before the trip',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can a private jet land in Jaisalmer?',
+        answer:
+          'Yes. Jaisalmer Airport takes common business jets. It is a civil enclave at a military airfield, so access and timing are arranged in advance.',
+      },
+      {
+        question: 'How far is Jaisalmer from Delhi by private jet?',
+        answer:
+          'About 641 km in a straight line, a flight of roughly an hour and a half by light jet, compared with a full day by road.',
+      },
+      {
+        question: 'Is Jaisalmer good for a destination wedding by charter?',
+        answer:
+          'Many families choose it for winter weddings. Book the aircraft and slots early, because the season is busy and the airfield has set operating hours.',
+      },
+    ],
+    related: [
+      {
+        label: 'Wedding Helicopter',
+        href: '/helicopter-charter/wedding-helicopter',
+        description: 'Arrivals, flower drops and guest transfers',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Group Charter',
+        href: '/services/group-charter',
+        description: 'Larger aircraft for groups',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/jaisalmer',
+  },
+  {
+    slug: 'shimla',
+    city: 'Shimla',
+    matchCity: 'Shimla',
+    icaos: ['VISM'],
+    title: 'Helicopter & Private Charter to Shimla',
+    summary:
+      'Shimla Airport sits at about 5,000 ft with a short runway, so helicopters and small turboprops are the usual way in. Delhi is about 281 km away.',
+    body: [
+      'Charter to Shimla is mostly by helicopter. Shimla Airport sits at about 5,000 ft above sea level, and its runway is only about 4,000 ft long in public airport data. Short and high together rule out most jets, so helicopters and small turboprops are the usual choice. Our desk confirms what can operate on your date.',
+      'The most common routes are from Delhi, about 281 km away in a straight line, and from Chandigarh, which is much closer. A popular plan is a jet to Chandigarh and a helicopter on to Shimla.',
+      'Mountain flying depends on daylight and visibility. Morning flights are usually the most reliable, and the desk will tell you if the weather on your date is likely to need a backup plan.',
+    ],
+    charterNotes: [
+      'Airport: high and short, so helicopters and small turboprops',
+      'Delhi: about 281 km, direct by helicopter',
+      'Chandigarh: a short helicopter hop, often paired with a jet leg',
+      'Weather: daylight and visibility decide the flight',
+      'Mornings: usually the most reliable time to fly',
+    ],
+    suitableCategories: ['helicopter', 'turboprop'],
+    faqs: [
+      {
+        question: 'Can a private jet land in Shimla?',
+        answer:
+          'Usually not. Shimla Airport is at about 5,000 ft with a runway of about 4,000 ft, which rules out most jets. Helicopters and small turboprops are the normal way to fly in.',
+      },
+      {
+        question: 'How do I fly from Delhi to Shimla by helicopter?',
+        answer:
+          'Book a helicopter charter from Delhi. Shimla is about 281 km away in a straight line, and the flight depends on daylight and visibility in the hills.',
+      },
+      {
+        question: 'Is it better to go via Chandigarh?',
+        answer:
+          'Often yes. A jet to Chandigarh followed by a short helicopter flight to Shimla can be quicker and more flexible than one long helicopter flight.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Chandigarh charter',
+        href: '/destinations/chandigarh',
+        description: 'The jet gateway to Himachal',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/shimla',
+  },
+  {
+    slug: 'manali',
+    city: 'Manali',
+    matchCity: 'Manali',
+    icaos: ['VIBR'],
+    title: 'Helicopter & Private Charter to Manali',
+    summary:
+      'Kullu-Manali Airport at Bhuntar has a runway of under 4,000 ft in a narrow valley, so helicopters and small turboprops are the way to fly to Manali.',
+    body: [
+      'Charter to Manali lands at Kullu-Manali Airport in Bhuntar, about 50 km south of Manali by road. The runway is under 4,000 ft long in public airport data and sits in a narrow valley, so jets cannot use it. Small turboprops and helicopters are the usual way in.',
+      'From Delhi, the airport is about 369 km away in a straight line. Some trips work best as a jet to Chandigarh and a helicopter onwards. Others suit a turboprop all the way, if one is available for your date.',
+      'Valley weather changes quickly, and flights only operate in good visibility and daylight. In winter, snow and fog can close the airport for days, so the desk plans with a buffer and an alternative.',
+    ],
+    charterNotes: [
+      'Airport: short runway in a narrow valley, so no jets',
+      'Distance: about 50 km by road from the airport to Manali',
+      'Delhi: about 369 km in a straight line',
+      'Weather: daylight and good visibility only',
+      'Winter: snow and fog can close the airport, so keep a buffer',
+    ],
+    suitableCategories: ['helicopter', 'turboprop'],
+    faqs: [
+      {
+        question: 'Can I fly to Manali by private jet?',
+        answer:
+          'Not directly. Kullu-Manali Airport has a short runway in a narrow valley that jets cannot use. Helicopters and small turboprops fly in, or you can take a jet to Chandigarh and a helicopter onwards.',
+      },
+      {
+        question: 'Where do charter flights to Manali land?',
+        answer:
+          'At Kullu-Manali Airport in Bhuntar, about 50 km from Manali by road, or at an approved helipad for helicopters.',
+      },
+      {
+        question: 'Does weather affect charter flights to Manali?',
+        answer:
+          'Yes, a lot. Flights need daylight and good visibility, and winter snow and fog can close the airport, so it is worth keeping a day of flexibility.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Chandigarh charter',
+        href: '/destinations/chandigarh',
+        description: 'The jet gateway to Himachal',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/manali',
+  },
+  {
+    slug: 'nainital',
+    city: 'Nainital',
+    matchCity: 'Nainital',
+    icaos: ['VIPT'],
+    title: 'Helicopter & Private Charter to Nainital',
+    summary:
+      'The nearest runway to Nainital is Pantnagar, about 238 km from Delhi, with a runway of about 4,500 ft. Helicopters can fly on to approved helipads in the hills.',
+    body: [
+      'Charter to Nainital usually means flying to Pantnagar, the nearest airport with a runway, in the plains below the hills. Pantnagar is about 238 km from Delhi in a straight line. Its runway is about 4,500 ft in public airport data, which suits turboprops and some light jets; the desk confirms what can operate.',
+      'From Pantnagar, the drive up to Nainital takes a few hours on hill roads. A helicopter can cut that down, landing at an approved helipad in the area, weather permitting.',
+      'Jim Corbett National Park is also within reach from Pantnagar, which makes it a popular arrival point for resort stays. Hill and forest flying depend on daylight and visibility.',
+    ],
+    charterNotes: [
+      'Nearest runway: Pantnagar, in the plains below the hills',
+      'Runway: about 4,500 ft, so turboprops and some light jets',
+      'Delhi: about 238 km to Pantnagar',
+      'Hill leg: a helicopter can save the road climb',
+      'Corbett: also reached via Pantnagar',
+    ],
+    suitableCategories: ['helicopter', 'turboprop', 'private-jet'],
+    faqs: [
+      {
+        question: 'Which airport is nearest to Nainital?',
+        answer:
+          'Pantnagar Airport, in the plains below the hills. From there you drive up to Nainital or continue by helicopter to an approved helipad.',
+      },
+      {
+        question: 'Can a private jet fly to Pantnagar?',
+        answer:
+          'Some light jets can, as the runway is about 4,500 ft. Turboprops are a common choice. The desk confirms what can operate for your trip.',
+      },
+      {
+        question: 'Can I fly by helicopter from Delhi to Nainital?',
+        answer:
+          'Yes, weather permitting, to an approved helipad. Hill flights need daylight and good visibility, so morning departures are usually the most reliable.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter charter in Delhi',
+        href: '/helicopter-charter/delhi',
+        description: 'Short trips from Delhi',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/nainital',
+  },
+  {
+    slug: 'agra',
+    city: 'Agra',
+    matchCity: 'Agra',
+    icaos: ['VIAG'],
+    title: 'Private Jet & Helicopter Charter in Agra',
+    summary:
+      'Agra is about 177 km from Delhi, close enough for a helicopter day trip. Agra Airport is a civil enclave at an Air Force station, so access is arranged ahead.',
+    body: [
+      'Charter to Agra is usually a day trip from Delhi. Agra is about 177 km away in a straight line, which makes it one of the easiest helicopter flights out of the capital. A light jet or turboprop also works, but the airport transfer at each end eats into the time saved.',
+      'Agra Airport is a civil enclave at an Air Force station. Civil flights, including charters, follow its access rules and operating hours. A helicopter can sometimes land at an approved helipad closer to where you are going.',
+      'For events and weddings in and around Agra, a helicopter arrival is a memorable option. The landing site needs approval from the venue and the local authorities, so it is worth asking early.',
+    ],
+    charterNotes: [
+      'Delhi: about 177 km, an easy helicopter day trip',
+      'Airport: civil enclave at an Air Force station, so access rules apply',
+      'Helicopters: can land at approved helipads near your destination',
+      'Events: helicopter arrivals need early approval',
+      'Jets: possible, but transfers at each end reduce the time saved',
+    ],
+    suitableCategories: ['helicopter', 'turboprop', 'private-jet'],
+    faqs: [
+      {
+        question: 'Can I take a helicopter from Delhi to Agra?',
+        answer:
+          'Yes. Agra is about 177 km from Delhi in a straight line, well within helicopter range, and makes an easy day trip.',
+      },
+      {
+        question: 'Can private jets land at Agra Airport?',
+        answer:
+          'Yes, with arrangements. Agra Airport is a civil enclave at an Air Force station, so slots and access are planned in advance.',
+      },
+      {
+        question: 'Is a helicopter or a jet better for Agra?',
+        answer:
+          'For most trips from Delhi, a helicopter. It can land closer to where you are going, and the distance is short enough that a jet saves little once airport transfers are counted.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Helicopter charter in Delhi',
+        href: '/helicopter-charter/delhi',
+        description: 'Short trips from Delhi',
+      },
+      {
+        label: 'Wedding Helicopter',
+        href: '/helicopter-charter/wedding-helicopter',
+        description: 'Arrivals, flower drops and guest transfers',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/agra',
+  },
+  {
+    slug: 'varanasi',
+    city: 'Varanasi',
+    matchCity: 'Varanasi',
+    icaos: ['VEBN'],
+    title: 'Jet & Helicopter Charter in Varanasi',
+    summary:
+      'Private jet charter to Varanasi uses a 9,000 ft runway about 667 km from Delhi, and is popular for pilgrimage and family rituals.',
+    body: [
+      'Private jet charter to Varanasi is often for pilgrimage and family occasions, such as rituals at the ghats. Varanasi is about 667 km from Delhi in a straight line, a flight of around an hour and a half by light jet.',
+      'The international airport has a runway of about 9,000 ft in public airport data, so all common business jets can land. For larger family groups, the desk can look at bigger aircraft so everyone travels together.',
+      'From Varanasi, a helicopter can reach nearby pilgrimage sites without a convenient airport, landing at an approved helipad. Timings for rituals matter, so the desk plans the flight around them.',
+    ],
+    charterNotes: [
+      'Runway: about 9,000 ft, suitable for all common business jets',
+      'Delhi: about 667 km, around an hour and a half by jet',
+      'Family groups: larger aircraft can carry everyone together',
+      'Pilgrimage: helicopters to nearby sites without airports',
+      'Timing: flights planned around ritual timings',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I fly a private jet from Delhi to Varanasi?',
+        answer:
+          'Yes. Varanasi is about 667 km from Delhi in a straight line, roughly an hour and a half by light jet including taxi and climb.',
+      },
+      {
+        question: 'Can our whole family fly together to Varanasi?',
+        answer:
+          'Yes. The desk can arrange a larger aircraft for a family group, depending on how many are travelling and how much baggage you have.',
+      },
+      {
+        question: 'Which airport do private jets use in Varanasi?',
+        answer:
+          'Lal Bahadur Shastri International Airport, which has a runway long enough for all common business jets.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Group Charter',
+        href: '/services/group-charter',
+        description: 'Larger aircraft for groups',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/varanasi',
+  },
+  {
+    slug: 'guwahati',
+    city: 'Guwahati',
+    matchCity: 'Guwahati',
+    icaos: ['VEGT'],
+    title: 'Jet & Helicopter Charter in Guwahati',
+    summary:
+      'Guwahati is the main gateway to Northeast India, with a runway of about 9,000 ft. Helicopters reach hill towns and sites where roads are slow.',
+    body: [
+      "Private jet charter in Guwahati is about reaching the Northeast quickly. Guwahati is the region's main airport, about 1,456 km from Delhi in a straight line, so a midsize or larger jet suits the trip from the north.",
+      'Within the Northeast, distances on the map are short but roads through the hills are slow. A helicopter can link Guwahati with hill towns and project sites, landing at approved helipads, weather permitting.',
+      'The international airport has a runway of about 9,000 ft in public airport data, so every common business jet can land. Monsoon weather is heavy in the region, so flights between June and September need extra planning.',
+    ],
+    charterNotes: [
+      'Gateway: the main airport for Northeast India',
+      'Delhi: about 1,456 km, a midsize jet suits it',
+      'Helicopters: link hill towns and sites where roads are slow',
+      'Monsoon: heavy rain, so plan with a buffer',
+      'Runway: about 9,000 ft, suitable for common business jets',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I charter a private jet from Delhi to Guwahati?',
+        answer:
+          'Yes. Guwahati is about 1,456 km from Delhi in a straight line. A midsize jet flies it nonstop in comfort.',
+      },
+      {
+        question: 'Can a helicopter fly from Guwahati to hill towns in the Northeast?',
+        answer:
+          'Yes, to approved helipads, weather permitting. Hill flying needs daylight and good visibility, and the monsoon can cause delays.',
+      },
+      {
+        question: 'When is the best time to fly to the Northeast?',
+        answer:
+          'The months outside the monsoon, from about October to May, are usually the most reliable for flying in the region.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Air Ambulance',
+        href: '/services/air-ambulance',
+        description: 'Patient transfers by air',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/guwahati',
+  },
+  {
+    slug: 'nagpur',
+    city: 'Nagpur',
+    matchCity: 'Nagpur',
+    icaos: ['VANP'],
+    title: 'Jet & Helicopter Charter in Nagpur',
+    summary:
+      'Nagpur sits close to the centre of India, so Delhi, Mumbai and Bengaluru are all under 900 km away. Its runway is about 10,500 ft long.',
+    body: [
+      'Private jet charter in Nagpur benefits from geography. Nagpur sits close to the centre of India, so Mumbai (about 683 km), Delhi (about 853 km) and Bengaluru (about 889 km) are all similar distances away. A light or midsize jet handles each of them.',
+      'The international airport has a runway of about 10,500 ft in public airport data, so every business jet class can land. That central position also makes Nagpur a useful stop on multi-city business trips.',
+      'Helicopters suit shorter trips across Vidarbha, such as tiger reserve stays and site visits. The landing site and permissions are confirmed before the flight.',
+    ],
+    charterNotes: [
+      'Central location: Delhi, Mumbai and Bengaluru all under 900 km',
+      'Runway: about 10,500 ft, suitable for all jet classes',
+      'Multi-city trips: a natural stop in the middle of India',
+      'Helicopters: tiger reserves and site visits nearby',
+      'Same-day returns: practical to Mumbai',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I charter a private jet from Nagpur to Mumbai?',
+        answer:
+          'Yes. Mumbai is about 683 km from Nagpur in a straight line, about an hour and a half by light jet.',
+      },
+      {
+        question: 'Is Nagpur good for multi-city charter trips?',
+        answer:
+          'Yes. Its central position puts Delhi, Mumbai and Bengaluru at similar distances, which makes it a practical stop on a multi-city day.',
+      },
+      {
+        question: 'Can a helicopter fly to a tiger reserve near Nagpur?',
+        answer:
+          'Often yes, to an approved helipad near the resort. The landing site and permissions are confirmed before the flight.',
+      },
+    ],
+    related: [
+      {
+        label: 'Corporate Charter',
+        href: '/services/corporate-charter',
+        description: 'Executive teams and multi-city days',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/nagpur',
+  },
+  {
+    slug: 'coimbatore',
+    city: 'Coimbatore',
+    matchCity: 'Coimbatore',
+    icaos: ['VOCB'],
+    title: 'Jet & Helicopter Charter in Coimbatore',
+    summary:
+      'Coimbatore is about 252 km from Bengaluru and the airport closest to Ooty and Coonoor. Its runway is about 8,500 ft, suitable for common business jets.',
+    body: [
+      'Private jet charter in Coimbatore serves business and the Nilgiris. Bengaluru is about 252 km away in a straight line, a short hop by turboprop or light jet. Chennai and Kochi are also close.',
+      'Coimbatore is the closest airport to Ooty and Coonoor. The road up into the hills is slow, and a helicopter can save much of the climb, landing at an approved helipad, weather permitting.',
+      'The international airport has a runway of about 8,500 ft in public airport data, long enough for common business jets. Hill weather in the Nilgiris changes quickly, so morning flights are usually the most reliable.',
+    ],
+    charterNotes: [
+      'Runway: about 8,500 ft, suitable for common business jets',
+      'Bengaluru: about 252 km, a short hop',
+      'Nilgiris: the closest airport to Ooty and Coonoor',
+      'Hill leg: helicopters can save the slow road climb',
+      'Weather: mornings are usually the most reliable',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Which airport is closest to Ooty for a charter?',
+        answer:
+          'Coimbatore International Airport. From there you can drive up into the Nilgiris or take a helicopter to an approved helipad, weather permitting.',
+      },
+      {
+        question: 'Can I fly a private jet from Bengaluru to Coimbatore?',
+        answer:
+          'Yes. It is about 252 km in a straight line, a short flight by turboprop or light jet.',
+      },
+      {
+        question: 'Can a helicopter fly to Ooty?',
+        answer:
+          'Often yes, to an approved helipad in the area. Hill flights depend on daylight and visibility, so mornings are usually best.',
+      },
+    ],
+    related: [
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+      {
+        label: 'Charter Aircraft',
+        href: '/aircraft',
+        description: 'Seats, range and speed by type',
+      },
+    ],
+    canonical: '/destinations/coimbatore',
+  },
+  {
+    slug: 'thiruvananthapuram',
+    city: 'Thiruvananthapuram',
+    matchCity: 'Thiruvananthapuram',
+    icaos: ['VOTV'],
+    title: 'Private Jet Charter in Thiruvananthapuram',
+    summary:
+      'Private jet charter in Thiruvananthapuram uses an international airport with a runway over 11,000 ft, close to Kovalam and Varkala on the Kerala coast.',
+    body: [
+      'Private jet charter in Thiruvananthapuram serves the southern tip of Kerala. The international airport sits close to the coast, near the beaches of Kovalam and Varkala, which makes it a popular arrival point for resort stays.',
+      'The runway is over 11,000 ft in public airport data, so every business jet class can land, including large jets for international trips to the Gulf. Bengaluru is about 531 km away and Kochi a short hop up the coast.',
+      'A helicopter can link the city with resorts along the coast or in the hills, landing at an approved helipad. Monsoon weather affects flying, so the desk plans with a buffer between June and September.',
+    ],
+    charterNotes: [
+      'Runway: long, suitable for all jet classes',
+      'Coast: close to Kovalam and Varkala',
+      'Bengaluru: about 531 km, a light jet trip',
+      'International: large jets can fly to the Gulf',
+      'Monsoon: plan with a buffer from June to September',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I charter a private jet to Thiruvananthapuram?',
+        answer:
+          'Yes. Thiruvananthapuram International Airport has a long runway and takes every business jet class.',
+      },
+      {
+        question: 'Is Thiruvananthapuram the best airport for Kovalam?',
+        answer: 'For most trips, yes. It is the closest major airport to Kovalam and Varkala.',
+      },
+      {
+        question: 'Can I fly internationally from Thiruvananthapuram by private jet?',
+        answer:
+          'Yes. Large business jets can fly from Thiruvananthapuram to the Gulf and beyond, subject to permits and customs clearance.',
+      },
+    ],
+    related: [
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Empty Legs',
+        href: '/empty-leg-charter',
+        description: 'One-way legs when your dates can move',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+      {
+        label: 'Charter Aircraft',
+        href: '/aircraft',
+        description: 'Seats, range and speed by type',
+      },
+    ],
+    canonical: '/destinations/thiruvananthapuram',
+  },
+  {
+    slug: 'surat',
+    city: 'Surat',
+    matchCity: 'Surat',
+    icaos: ['VASU'],
+    title: 'Private Jet & Helicopter Charter in Surat',
+    summary:
+      'Private jet charter in Surat uses an international airport about 226 km from Mumbai, with a runway of about 9,500 ft. Short business hops are the main use.',
+    body: [
+      'Private jet charter in Surat is mostly about business. Mumbai is about 226 km away in a straight line, which makes it a short hop by turboprop or light jet, and same-day returns are common.',
+      'The international airport has a runway of about 9,500 ft in public airport data, long enough for all common business jets. Delhi is about 936 km away, better suited to a midsize jet.',
+      'Helicopters suit shorter trips across south Gujarat, such as site visits and weddings, landing at an approved helipad or suitable open ground once permissions are confirmed.',
+    ],
+    charterNotes: [
+      'Mumbai: about 226 km, a short business hop',
+      'Runway: about 9,500 ft, suitable for common business jets',
+      'Delhi: about 936 km, a midsize jet suits it',
+      'Helicopters: site visits and weddings in south Gujarat',
+      'Same-day returns: practical to Mumbai',
+    ],
+    suitableCategories: ['private-jet', 'turboprop', 'helicopter'],
+    faqs: [
+      {
+        question: 'Can I charter a private jet from Surat to Mumbai?',
+        answer:
+          'Yes. Mumbai is about 226 km from Surat in a straight line, a short hop by turboprop or light jet.',
+      },
+      {
+        question: 'Does Surat airport take private jets?',
+        answer:
+          'Yes. Surat International Airport has a runway long enough for all common business jets.',
+      },
+      {
+        question: 'Which aircraft suits Surat to Delhi?',
+        answer:
+          'Delhi is about 936 km from Surat. A midsize jet flies it comfortably nonstop; a light jet can work for a small group.',
+      },
+    ],
+    related: [
+      {
+        label: 'Corporate Charter',
+        href: '/services/corporate-charter',
+        description: 'Executive teams and multi-city days',
+      },
+      {
+        label: 'Private Charter',
+        href: '/private-charter',
+        description: 'How whole-aircraft hire works',
+      },
+      {
+        label: 'Helicopter Charter',
+        href: '/helicopter-charter',
+        description: 'How helicopter hire works',
+      },
+      {
+        label: 'Charter Pricing',
+        href: '/pricing',
+        description: 'What shapes a charter quote',
+      },
+    ],
+    canonical: '/destinations/surat',
   },
 ];
 

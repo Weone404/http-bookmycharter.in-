@@ -203,3 +203,19 @@ export const HOME_MORE_SERVICES: readonly { readonly label: string; readonly hre
   { label: 'Helicopter for Wedding', href: '/helicopter-charter/wedding-helicopter' },
   { label: 'Private Aircraft Charter', href: '/private-charter/aircraft-charter' },
 ];
+
+/** The three-step quote flow, as described on the home page. */
+export const THREE_STEPS: readonly { title: string; body: string }[] = [
+  {
+    title: 'Share your trip',
+    body: 'Where you’re flying from and to, the date and how many are travelling. Not sure of a detail yet? Leave it blank.',
+  },
+  {
+    title: 'Choose how we reach you',
+    body: 'A call at a time that suits you, or a WhatsApp message. Our charter desk reviews the trip first.',
+  },
+  {
+    title: 'Get options and your quote',
+    body: 'We come back with aircraft that fit and a quote built for your route, explained line by line. You decide; there’s no obligation.',
+  },
+];

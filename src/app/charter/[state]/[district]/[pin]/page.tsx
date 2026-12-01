@@ -193,7 +193,7 @@ export default async function PinPage({ params }: { params: Params }) {
             <li key={a[1]}>
               <Link
                 href={areaHref(state, district, pin.pin, a)}
-                className="group flex h-full items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-[0_12px_32px_rgba(11,23,38,0.10)]"
+                className="group flex h-full items-center justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-surface)] px-5 py-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-accent)] hover:shadow-[0_12px_32px_rgba(18,23,30,0.10)]"
               >
                 <span>
                   <span className="block font-semibold leading-snug">Charter in {a[0]}</span>

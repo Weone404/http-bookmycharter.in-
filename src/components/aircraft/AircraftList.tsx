@@ -126,7 +126,7 @@ export function AircraftList({
                           type="checkbox"
                           checked={selected.includes(chip.id)}
                           onChange={() => toggle(chip.id)}
-                          className="h-4 w-4 accent-[#1f5fd6]"
+                          className="h-4 w-4 accent-[#2e4a63]"
                         />
                         {chip.label}
                       </span>
@@ -272,7 +272,7 @@ export function AircraftCard({ item, index }: { item: AircraftListItem; index: n
   ];
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-[0_1px_2px_rgba(11,23,38,0.04)] transition-[transform,box-shadow,border-color] duration-300 ease-out focus-within:border-[var(--color-accent)] hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-[0_22px_45px_-22px_rgba(11,23,38,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-[var(--color-hairline)] bg-[var(--color-surface)] shadow-[0_1px_2px_rgba(18,23,30,0.04)] transition-[transform,box-shadow,border-color] duration-300 ease-out focus-within:border-[var(--color-accent)] hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-[0_22px_45px_-22px_rgba(18,23,30,0.45)] motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <div className="relative aspect-[16/9] overflow-hidden bg-[var(--color-midnight)]">
         <Image
           src={image.src}
@@ -297,8 +297,8 @@ export function AircraftCard({ item, index }: { item: AircraftListItem; index: n
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(to_top,rgba(6,14,24,0.75)_0%,rgba(6,14,24,0)_55%)]"
         />
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-white/95 px-2.5 py-1 text-[length:var(--text-micro)] font-semibold text-[#0b1726]">
-          <Plane className="h-3.5 w-3.5 text-[#1a4fb5]" aria-hidden="true" />
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-white/95 px-2.5 py-1 text-[length:var(--text-micro)] font-semibold text-[#141a22]">
+          <Plane className="h-3.5 w-3.5 text-[#233a4f]" aria-hidden="true" />
           {item.classLabel}
         </span>
         {item.seatsMax ? (
@@ -364,7 +364,7 @@ export function AircraftCard({ item, index }: { item: AircraftListItem; index: n
               aria-hidden="true"
             >
               <div
-                className="h-full rounded-full bg-[linear-gradient(90deg,#1f5fd6,#6f9bff)]"
+                className="h-full rounded-full bg-[linear-gradient(90deg,#2e4a63,#5e7f99)]"
                 style={{ width: `${rangeShare}%` }}
               />
             </div>
@@ -443,7 +443,7 @@ export function AircraftRail({
   };
 
   const arrow =
-    'pointer-events-auto grid h-12 w-12 place-items-center rounded-full bg-white text-[#0b1726] shadow-[0_10px_28px_-8px_rgba(7,20,40,0.5)] transition-all duration-300 hover:scale-105 hover:bg-[#1f5fd6] hover:text-white disabled:pointer-events-none disabled:opacity-0';
+    'pointer-events-auto grid h-12 w-12 place-items-center rounded-full bg-white text-[#141a22] shadow-[0_10px_28px_-8px_rgba(7,20,40,0.5)] transition-all duration-300 hover:scale-105 hover:bg-[#2e4a63] hover:text-white disabled:pointer-events-none disabled:opacity-0';
 
   return (
     <div>

@@ -1,7 +1,7 @@
 import type { Faq } from '@/types/faq';
 import type { Path } from '@/types/common';
 import { ADDRESS, AREA_SERVED, CONTACT, SITE, SOCIAL, absoluteUrl } from './site';
-import { breadcrumbTrail, type DynamicCrumb } from './routes';
+import { breadcrumbTrail, getRoute, type DynamicCrumb } from './routes';
 import { voice } from './business-model';
 
 /**
@@ -101,6 +101,8 @@ export function webPageSchema({
     isPartOf: { '@id': `${SITE.url}/#website` },
     about: { '@id': `${SITE.url}/#organization` },
     inLanguage: 'en-IN',
+    // The same editing date the page shows and the sitemap publishes.
+    ...(getRoute(path)?.lastModified ? { dateModified: getRoute(path)?.lastModified } : {}),
   };
 }
 

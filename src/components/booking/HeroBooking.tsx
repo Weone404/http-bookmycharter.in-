@@ -1,7 +1,9 @@
 import { MessageCircle, Phone } from 'lucide-react';
 import { CONTACT, whatsappLink } from '@/lib/site';
 import { classCruise } from '@/lib/route-math';
-import { QuickCharterForm, type Cruise, type QuotePreset } from './QuickCharterForm';
+import type { Cruise, QuotePreset } from './QuickCharterForm';
+import { LazyQuickForm } from './LazyQuickForm';
+import { QuickFormShell } from './QuickFormShell';
 
 /** Typical cruise speeds per aircraft choice, from the spec sheet (computed once). */
 const CRUISE: Cruise = {
@@ -30,12 +32,23 @@ export function HeroBooking({
 }) {
   return (
     <>
-      <div className="mt-8 rounded-[var(--radius-card)] border border-white/10 bg-[var(--color-midnight-950)]/70 p-4 backdrop-blur-sm sm:p-6">
+      {/* On phones the form is a boarding pass: a stub with the brand and a
+          barcode, a perforated tear line, then the fields. The stub tears
+          away when the request is sent. Desktop keeps the plain card. */}
+      <div className="boarding-pass mt-8 rounded-[var(--radius-card)] border border-white/10 bg-[var(--color-midnight-950)]/70 p-4 backdrop-blur-sm sm:p-6">
+        <div className="pass-stub md:hidden" aria-hidden="true">
+          <span className="pass-brand">Book My Charter</span>
+          <span className="pass-kind">Private charter · Boarding pass</span>
+          <span className="pass-barcode" />
+        </div>
+        <div className="pass-perforation md:hidden" aria-hidden="true" />
         <h2 className="text-[length:var(--text-micro)] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink-inverse-muted)]">
           {heading}
         </h2>
         <div className="mt-5">
-          <QuickCharterForm cruise={CRUISE} {...(preset ? { preset } : {})} />
+          <LazyQuickForm cruise={CRUISE} {...(preset ? { preset } : {})}>
+            <QuickFormShell {...(preset ? { preset } : {})} />
+          </LazyQuickForm>
         </div>
       </div>
 

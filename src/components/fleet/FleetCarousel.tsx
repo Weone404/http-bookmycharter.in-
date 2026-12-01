@@ -233,7 +233,7 @@ export function FleetCarousel({
                         </h3>
                         <span
                           aria-hidden="true"
-                          className={`inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-white px-4 py-2 text-[length:var(--text-small)] font-semibold text-[#0b1726] shadow-lg transition-all duration-300 group-hover/card:bg-[#1f5fd6] group-hover/card:text-white ${
+                          className={`inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-white px-4 py-2 text-[length:var(--text-small)] font-semibold text-[#141a22] shadow-lg transition-all duration-300 group-hover/card:bg-[#2e4a63] group-hover/card:text-white ${
                             index === active ? 'opacity-100' : 'opacity-0'
                           }`}
                         >
