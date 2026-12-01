@@ -20,10 +20,22 @@ export function MotionProvider() {
   // has loaded, in production only, so it never competes with first paint.
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production' || !('serviceWorker' in navigator)) return;
-    const register = () => void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+    // Registered a few seconds after load, when the page is idle, so it
+    // never adds work to the first visit's start-up.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const register = () => {
+      timer = setTimeout(() => {
+        const go = () => void navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+        if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(go);
+        else go();
+      }, 6000);
+    };
     if (document.readyState === 'complete') register();
     else window.addEventListener('load', register, { once: true });
-    return () => window.removeEventListener('load', register);
+    return () => {
+      window.removeEventListener('load', register);
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   // Smooth scroll: mounted once.

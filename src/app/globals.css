@@ -669,3 +669,40 @@ h2 em,
   [data-daypart='dawn'] .hero-window img { filter: brightness(1.1) sepia(0.15); }
   [data-daypart='night'] .hero-window img { filter: brightness(0.62) saturate(0.85); }
 }
+
+/* Inner pages on phones: the same cabin window, a little smaller. */
+@media (max-width: 767.98px) {
+  .page-hero {
+    background:
+      radial-gradient(120% 50% at 50% 16%, rgba(233, 220, 196, 0.12), transparent 62%),
+      linear-gradient(#1a2029, #0f141a 70%) !important;
+  }
+  .intro-media {
+    position: relative !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding-top: 1.5rem;
+    z-index: 0 !important;
+  }
+  .intro-scrim { display: none; }
+  .intro-window {
+    position: relative !important;
+    margin-inline: auto;
+    width: 58vw;
+    aspect-ratio: 3 / 4;
+    border-radius: 44% / 33%;
+    overflow: hidden;
+    isolation: isolate;
+    border: 8px solid #222a34;
+    outline: 10px solid #161c23;
+    box-shadow: 0 0 0 1px rgba(233, 220, 196, 0.25);
+    background: #2a3340;
+  }
+  .intro-window img { scale: 1.12; }
+  .page-hero-inner { padding-top: 1.75rem !important; }
+}
+@media (min-width: 768px) {
+  .intro-window .window-tint,
+  .intro-window .window-glare,
+  .intro-window .window-shade { display: none; }
+}
