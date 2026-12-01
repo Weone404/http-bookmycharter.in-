@@ -49,7 +49,10 @@ const isCovered = (p) =>
   pages.has(p) || [...pages].some((page) => page.includes('[') && p.startsWith(page.split('/[')[0]));
 
 const missingPages = live.filter((p) => !isCovered(p));
-const unregistered = [...pages].filter((p) => !declaredPaths.has(p) && !p.includes('['));
+// Hindi pages are declared in src/data/hindi.ts, not the English route registry.
+const unregistered = [...pages].filter(
+  (p) => !declaredPaths.has(p) && !p.includes('[') && p !== '/hi',
+);
 
 let failed = false;
 if (missingPages.length > 0) {

@@ -707,7 +707,7 @@ export const ROUTES: readonly RouteEntry[] = [
     path: '/request-a-charter',
     title: 'Request a Charter Quote',
     description:
-      'Request a private jet or helicopter charter quote. Share your route, date and passengers, and get suitable aircraft options with a clear price breakdown.',
+      'Request a private jet or helicopter charter quote in three short steps. Share your route, date and passengers; our charter desk replies with aircraft options.',
     label: 'Request a Charter',
     cluster: 'conversion',
     nav: 'none',
