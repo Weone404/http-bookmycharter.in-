@@ -80,17 +80,23 @@ export function FlyingTimes({
   place,
   airport,
   legs,
+  heading,
+  intro,
+  ground = 'surface',
 }: {
   place: string;
   airport: string;
   legs: readonly MetroLeg[];
+  heading?: string;
+  intro?: string;
+  ground?: 'surface' | 'ivory';
 }) {
   if (legs.length === 0) return null;
   return (
-    <Section ground="surface" width="wide">
-      <h2 className={H2}>Flying times from {place}</h2>
+    <Section ground={ground} width="wide">
+      <h2 className={H2}>{heading ?? `Flying times from ${place}`}</h2>
       <p className="mt-3 max-w-[60ch] text-[var(--color-ink-muted)]">
-        From {airport}, the nearest airport. Estimated flying time, not a schedule.
+        {intro ?? `From ${airport}, the nearest airport. Estimated flying time, not a schedule.`}
       </p>
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {legs.map((l) => (

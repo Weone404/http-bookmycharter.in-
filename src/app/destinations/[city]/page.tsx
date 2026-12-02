@@ -12,6 +12,10 @@ import { FaqSection } from '@/components/content/FaqSection';
 import { RelatedLinks } from '@/components/content/RelatedLinks';
 import { AerodromeTable } from '@/components/destinations/AerodromeTable';
 import { airportByIcao } from '@/lib/airport-search';
+import { metroLegs } from '@/lib/areas';
+import { feetToMetres } from '@/lib/route-math';
+import { AIRPORT_GEO } from '@/data/airport-geo.generated';
+import { FlyingTimes } from '@/components/areas/PlaceSections';
 import { routeHref, routesFor } from '@/data/charter-routes';
 import { HELICOPTER_CITIES, helicopterCityHref } from '@/data/helicopter-cities';
 
@@ -42,6 +46,12 @@ export default async function DestinationPage({ params }: { params: Promise<{ ci
   // (Goa) the visitor picks.
   const operational = aerodromes.filter((a) => a.operational && a.icao);
   const home = operational.length === 1 ? airportByIcao(operational[0]?.icao ?? '') : undefined;
+  // The busiest-looking choice for distances: the first operational airport.
+  const homeIcao = operational[0]?.icao ?? '';
+  const longestFt = Math.max(
+    0,
+    ...operational.map((a) => AIRPORT_GEO[a.icao ?? '']?.longestRunwayFt ?? 0),
+  );
   const heli = HELICOPTER_CITIES.find((c) => c.city === page.city);
   const related = [
     ...page.related,
@@ -81,16 +91,36 @@ export default async function DestinationPage({ params }: { params: Promise<{ ci
 
       <Section ground="surface" width="wide">
         <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-          Airports in {page.city}
+          Which airports serve {page.city} for private charter?
         </h2>
+        {operational.length > 0 ? (
+          <p className="mt-4 max-w-[65ch] text-[var(--color-ink-muted)]">
+            {`${page.city} charters usually fly from ${operational
+              .map((a) => a.name)
+              .join(' or ')}${
+              longestFt ? `. The longest runway here is about ${longestFt.toLocaleString('en-IN')} ft (${feetToMetres(longestFt).toLocaleString('en-IN')} m), which is what decides which aircraft can use it` : ''
+            }. Helicopters can also land at approved helipads or suitable open ground nearby once the site and permission are confirmed.`}
+          </p>
+        ) : null}
         <div className="mt-8">
           <AerodromeTable aerodromes={aerodromes} />
         </div>
       </Section>
 
+      {homeIcao ? (
+        <FlyingTimes
+          place={page.city}
+          airport={operational[0]?.name ?? page.city}
+          legs={metroLegs(homeIcao)}
+          heading={`How long is a private flight from ${page.city}?`}
+          ground="ivory"
+          intro={`From ${operational[0]?.name ?? page.city}. Estimated flying time to each metro, not a schedule.`}
+        />
+      ) : null}
+
       <Section ground="midnight" width="wide">
         <PointList
-          heading={`${page.city} charter checklist`}
+          heading={`What should you check before booking a charter in ${page.city}?`}
           points={page.charterNotes}
         />
       </Section>
@@ -103,7 +133,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ ci
           parts a booker scans. */}
       <Section ground="surface" width="default">
         <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
-          {page.city} charter guide
+          What is it like to fly privately to {page.city}?
         </h2>
         <div className="mt-6">
           <Prose paragraphs={page.body} />

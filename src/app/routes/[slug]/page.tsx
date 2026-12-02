@@ -202,7 +202,15 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
       {/* 2. Which aircraft fit. */}
       <Section ground="ivory" width="wide">
-        <h2 className={H2}>{pair} nonstop aircraft</h2>
+        <h2 className={H2}>Which aircraft can fly {pair} nonstop?</h2>
+        <p className="mt-4 max-w-[65ch] text-[var(--color-ink-muted)]">
+          {fitting.length > 0
+            ? `${fitting
+                .map((c, i) => (i === 0 ? c.label : c.label.toLowerCase()))
+                .join(', ')
+                .replace(/, ([^,]*)$/, ' and $1')} can fly ${pair} nonstop under our planning rule. By jet it takes about ${f.jetTime}; the right class depends on your group, baggage and the runway at each end.`
+            : `No type fits ${pair} nonstop under our planning rule, so plan for a fuel stop.`}
+        </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[...f.fits]
             .sort((a, b) => Number(b.nonstop.length > 0) - Number(a.nonstop.length > 0))
@@ -276,7 +284,10 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
 
       {/* 3. The airports at each end. */}
       <Section ground="surface" width="wide">
-        <h2 className={H2}>{pair} airports</h2>
+        <h2 className={H2}>Which airports does a {pair} charter use?</h2>
+        <p className="mt-4 max-w-[65ch] text-[var(--color-ink-muted)]">
+          {`Most ${pair} charters fly from ${from?.name ?? route.from.city} to ${to?.name ?? route.to.city}. Runway length and elevation below decide which aircraft can use each end; a nearby airport can sometimes save time or cost.`}
+        </p>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {airports.map((a) => (
             <div
@@ -317,7 +328,7 @@ export default async function RoutePage({ params }: { params: Promise<{ slug: st
       </Section>
 
       <Section ground="ivory" width="default">
-        <h2 className={H2}>{pair} travel notes</h2>
+        <h2 className={H2}>What should you know before flying {pair}?</h2>
         <div className="mt-6">
           <Prose paragraphs={route.note} />
         </div>
