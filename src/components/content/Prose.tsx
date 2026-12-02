@@ -1,44 +1,5 @@
-import type { ReactNode } from 'react';
-
-/**
- * Inline `[text](url)` links. Internal paths stay on the site; anything else
- * opens a new tab and is marked external.
- */
-function inline(text: string): ReactNode[] {
-  const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
-  let last = 0;
-  let match: RegExpExecArray | null;
-  while ((match = re.exec(text))) {
-    if (match.index > last) out.push(text.slice(last, match.index));
-    if (match[3]) {
-      out.push(<strong key={match.index}>{match[3]}</strong>);
-    } else {
-      const href = match[2] ?? '';
-      const external = /^https?:/.test(href);
-      out.push(
-        <a
-          key={match.index}
-          href={href}
-          {...(external ? { target: '_blank', rel: 'noopener' } : {})}
-          className="font-medium text-[var(--color-accent)] underline decoration-[var(--color-hairline-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]"
-        >
-          {match[1]}
-        </a>,
-      );
-    }
-    last = match.index + match[0].length;
-  }
-  if (last < text.length) out.push(text.slice(last));
-  return out;
-}
-
-const cells = (row: string) =>
-  row
-    .trim()
-    .replace(/^\||\|$/g, '')
-    .split('|')
-    .map((c) => c.trim());
+import { inline } from './inline';
+import { SpecTable } from './SpecTable';
 
 /**
  * Body text at a readable measure, from a small markdown subset:
@@ -98,38 +59,7 @@ export function Prose({
           );
         }
         if (lines.length > 2 && lines.every((l) => l.trim().startsWith('|'))) {
-          const [head, , ...rows] = lines;
-          const heads = cells(head ?? '');
-          return (
-            <div key={key}>
-              <table className="prose-table w-full border-collapse text-left text-[length:var(--text-small)]">
-                <thead>
-                  <tr className="border-b border-[var(--color-ink)]/25">
-                    {heads.map((c) => (
-                      <th key={c} scope="col" className="py-2.5 pr-4 font-semibold">
-                        {c}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map((r) => (
-                    <tr key={r} className="border-b border-[var(--color-hairline)] align-top">
-                      {cells(r).map((c, i) => (
-                        <td
-                          key={`${i}-${c}`}
-                          data-label={heads[i] ?? ''}
-                          className={`py-2.5 pr-4 ${i === 0 ? 'font-medium' : 'text-[var(--color-ink-muted)]'}`}
-                        >
-                          {inline(c)}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          );
+          return <SpecTable key={key} lines={lines} />;
         }
         return <p key={key}>{inline(block)}</p>;
       })}
