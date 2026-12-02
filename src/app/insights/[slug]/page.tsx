@@ -52,6 +52,8 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
     ...(article.updated ? { dateModified: article.updated } : {}),
     articleSection: INSIGHT_CATEGORY_LABEL[article.category] ?? article.category,
     mainEntityOfPage: absoluteUrl(article.canonical),
+    ...(article.sources?.length ? { citation: article.sources.map((x) => x.url) } : {}),
+    inLanguage: 'en-IN',
     author: { '@id': `${absoluteUrl('/')}#organization` },
     publisher: { '@id': `${absoluteUrl('/')}#organization` },
   };
@@ -105,6 +107,22 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         >
           <article>
             <Prose paragraphs={article.body} />
+            {article.sources?.length ? (
+              <aside className="mt-12 max-w-[68ch] border-t border-[var(--color-hairline-strong)] pt-6">
+                <h2 className="text-[length:var(--text-micro)] font-semibold tracking-[0.14em] text-[var(--color-ink-muted)] uppercase">
+                  Sources
+                </h2>
+                <ul className="mt-3 space-y-2 text-[length:var(--text-small)]">
+                  {article.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noopener" className="underline decoration-[var(--color-hairline-strong)] underline-offset-4 hover:decoration-[var(--color-accent)]">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            ) : null}
           </article>
         </IntroLayout>
       </Section>
