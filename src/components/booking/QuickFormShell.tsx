@@ -16,10 +16,9 @@ const FIELD =
 const ICON = 'pointer-events-none absolute top-1/2 left-0 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-inverse-muted)]';
 
 const CHOICES = [
-  { value: '', label: 'Any' },
   { value: 'private-jet', label: 'Jet' },
   { value: 'helicopter', label: 'Helicopter' },
-  { value: 'turboprop', label: 'Turboprop' },
+  { value: 'turboprop', label: 'Aircraft' },
 ] as const;
 
 export function QuickFormShell({ preset }: { preset?: QuotePreset }) {

@@ -706,3 +706,15 @@ h2 em,
   .intro-window .window-glare,
   .intro-window .window-shade { display: none; }
 }
+
+/* ------------------------------------------------------------ quote form */
+@keyframes quote-step-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.quote-step-in { animation: quote-step-in var(--duration-base) var(--ease-flight) both; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .quote-step-in { animation: none; }
+}

@@ -29,8 +29,8 @@ export default function RequestACharterPage() {
               Request a charter quote
             </h1>
             <p className="mt-5 max-w-[60ch] text-[length:var(--text-lead)] text-[var(--color-ink-muted)]">
-              Three short steps: your trip, how you&rsquo;d like us to reach you, and where to send
-              the quote. It takes about a minute, and there&rsquo;s nothing to pay to ask.
+              Three quick screens: your aircraft, your trip, and how to reach you. About a minute,
+              and nothing to pay to ask.
             </p>
 
             <div className="mt-10">

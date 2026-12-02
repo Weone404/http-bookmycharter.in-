@@ -103,10 +103,9 @@ export function QuickCharterForm({ preset, cruise }: { preset?: QuotePreset; cru
     }
   }
   const choices: { value: QuotePreset['aircraft'] | ''; label: string }[] = [
-    { value: '', label: 'Any' },
     { value: 'private-jet', label: 'Jet' },
     { value: 'helicopter', label: 'Helicopter' },
-    { value: 'turboprop', label: 'Turboprop' },
+    { value: 'turboprop', label: 'Aircraft' },
     ...(preset?.aircraft === 'group-charter'
       ? [{ value: 'group-charter' as const, label: 'Group' }]
       : []),
