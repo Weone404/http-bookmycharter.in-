@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Minus, Plus, Users } from 'lucide-react';
 
 /**
@@ -20,6 +20,7 @@ export function PassengerField({
   defaultValue = 2,
   max = 200,
   tone = 'dark',
+  onChange,
 }: {
   readonly id: string;
   readonly name: string;
@@ -27,8 +28,12 @@ export function PassengerField({
   readonly defaultValue?: number;
   readonly max?: number;
   readonly tone?: 'dark' | 'light';
+  readonly onChange?: (count: number) => void;
 }) {
   const [count, setCount] = useState(defaultValue);
+  useEffect(() => {
+    onChange?.(count);
+  }, [count, onChange]);
   const dark = tone === 'dark';
 
   const clamp = (next: number) => Math.min(max, Math.max(1, next));

@@ -23,6 +23,9 @@ export type CharterPurpose =
   | 'film-and-aerial'
   | 'pilgrimage'
   | 'event'
+  | 'flower-shower'
+  | 'vip-arrival'
+  | 'election'
   | 'other';
 
 export interface CharterRequestDetails {
@@ -48,6 +51,7 @@ export interface CharterRequestDetails {
 export interface CharterRequestContact {
   readonly name: string;
   readonly phone: string;
+  /** Optional; empty when the person gave only a phone number. */
   readonly email: string;
 }
 

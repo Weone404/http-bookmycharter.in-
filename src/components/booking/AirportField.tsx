@@ -441,7 +441,7 @@ export function AirportField({
                                 : 'Uses your location once to find the closest airport'
                               : helicopter
                                 ? 'A helipad, venue, farm or open ground. We check the site first.'
-                                : 'A helipad, airstrip or place not on the list. We will confirm it.'}
+                                : 'Not on the list? We fly you from the nearest suitable airport.'}
                           </span>
                         </span>
                       </>
