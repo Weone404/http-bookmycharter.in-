@@ -25,7 +25,7 @@ export const INSIGHTS: readonly Insight[] = [
       'That one fact explains most first-quote surprises. A one-way trip is not half a return. An empty aircraft still costs money to move. And two extra passengers barely change the price.',
       '## What goes into a private jet charter quote?',
       'Almost every charter quote in India is built from the same parts. The size of each part changes with the aircraft, the route and the day, but the list stays the same:',
-      '| Line in the quote | What it pays for | What makes it bigger |\n|---|---|---|\n| Flying hours | The aircraft\'s hourly rate times block time | A bigger jet, a longer route |\n| Positioning | Flying the aircraft to you and back to base | An aircraft based far away |\n| Airport charges | Landing, parking and ground handling | Metro airports, overnight stops |\n| Crew costs | Duty limits, a second crew or a hotel night | Long days, multi-day trips |\n| Ground waiting | The aircraft held for you between flights | Long meetings or events |\n| Taxes and statutory charges | Set by law for the type of flight | International flights add permits |',
+      '| Line in the quote | What it pays for | What makes it bigger |\n|---|---|---|\n| Flying hours | The aircraft\'s hourly rate times block time | A bigger jet, a longer route |\n| Positioning | Flying the aircraft to you and back to base | An aircraft based far away |\n| Airport charges | Landing, parking and ground handling | Metro airports, overnight stops |\n| Crew costs | Duty limits, a second crew or a hotel night | Long days, multi-day trips |\n| Ground waiting | The aircraft held for you between flights | Long meetings or events |\n| Taxes and statutory charges | Set by law for the type of service | Helicopter charter carries 18% GST |',
       '## Why is block time billed and not flight time?',
       'Because block time is what the aircraft actually uses: from engine start to engine stop. It includes taxiing, holding in a queue and the real route flown, which is rarely a straight line. So a route an airline lists at 55 minutes is seldom billed as 55 minutes on a charter.',
       '## What is positioning and why does it matter so much?',
@@ -37,6 +37,8 @@ export const INSIGHTS: readonly Insight[] = [
       'Crew hours are a legal limit, not a sales choice. The DGCA\'s flight duty time rules cap how long a crew may work. If your day runs past that, the operator must fly in a second crew or stop overnight with a hotel. Both cost money, and neither can be negotiated away.',
       '## Why am I charged for waiting on the ground?',
       'An aircraft waiting for you can\'t fly anyone else. On a site visit, a wedding or an event, waiting can become the largest single line in the quote. A four-hour hold is four hours of the aircraft\'s day, so tell the desk your real timings and it can tell you whether waiting or two separate flights works out better.',
+      '## What tax applies to a charter in India?',
+      'GST depends on the type of service. For helicopters, the Government clarified in October 2024 that seat-share passenger flights are taxed at 5%, while charter (hiring the whole helicopter) stays at 18% ([CBIC Circular 234/28/2024-GST](https://www.gstcouncil.gov.in/sites/default/files/2024-10/cir-cgst-234-2024.pdf)). For aeroplane charters, the rate depends on how the service is classified, so ask for GST as its own line on the quote rather than folded into a total.',
       '## How do I compare two charter quotes fairly?',
       'Line them up item by item. A lower hourly rate without positioning isn\'t a better price, it\'s an incomplete one. Ask each operator to show the same lines:',
       '- Which aircraft type, and where it is based\n- Block hours for each leg, including positioning\n- Airport, handling and parking charges\n- Crew costs and any overnight stop\n- Waiting time assumed, and the rate if it runs longer\n- Taxes, and what is excluded',
@@ -44,6 +46,7 @@ export const INSIGHTS: readonly Insight[] = [
     ],
 
     sources: [
+      { label: 'CBIC Circular 234/28/2024-GST (helicopter: seat share 5%, charter 18%)', url: 'https://www.gstcouncil.gov.in/sites/default/files/2024-10/cir-cgst-234-2024.pdf' },
       { label: 'DGCA: Civil Aviation Requirements (flight duty time limitations are set out in CAR Section 7, Series J)', url: 'https://www.dgca.gov.in/digigov-portal/jsp/dgca/topHeader/aZIndex/AtoZindex.jsp' },
     ],
     supports: [
