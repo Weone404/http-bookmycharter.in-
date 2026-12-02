@@ -33,6 +33,8 @@ export interface Insight {
   readonly author?: Author;
   readonly image?: SiteImage;
   readonly body: readonly string[];
+  /** Official and primary sources the article's facts rest on. */
+  readonly sources?: readonly { readonly label: string; readonly url: string }[];
   /**
    * Every insight supports a commercial page. An article that links nowhere
    * is a dead end and does not ship.

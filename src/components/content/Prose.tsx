@@ -1,4 +1,13 @@
-/** Body paragraphs at a readable measure. */
+import { inline } from './inline';
+import { SpecTable } from './SpecTable';
+
+/**
+ * Body text at a readable measure, from a small markdown subset:
+ * `## ` and `### ` headings (question-style, so each answer can be quoted on
+ * its own), `- ` lists, `1. ` steps, `| a | b |` tables, `[text](url)` links
+ * and `**bold**`. One block per array entry; lines inside a block are joined
+ * with `\n`.
+ */
 export function Prose({
   paragraphs,
   className = '',
@@ -8,20 +17,52 @@ export function Prose({
 }) {
   return (
     <div className={`max-w-[68ch] space-y-5 ${className}`}>
-      {paragraphs.map((paragraph) =>
-        // A paragraph that starts with "## " is a section heading: articles
-        // use question-style headings so each answer can be quoted on its own.
-        paragraph.startsWith('## ') ? (
-          <h2
-            key={paragraph.slice(0, 48)}
-            className="pt-6 text-[length:var(--text-h2)] leading-tight first:pt-0"
-          >
-            {paragraph.slice(3)}
-          </h2>
-        ) : (
-          <p key={paragraph.slice(0, 48)}>{paragraph}</p>
-        ),
-      )}
+      {paragraphs.map((block, index) => {
+        const key = `${index}-${block.slice(0, 24)}`;
+        if (block.startsWith('## ')) {
+          return (
+            <h2 key={key} className="pt-6 text-[length:var(--text-h2)] leading-tight first:pt-0">
+              {block.slice(3)}
+            </h2>
+          );
+        }
+        if (block.startsWith('### ')) {
+          return (
+            <h3 key={key} className="pt-3 text-[length:var(--text-h3)] font-semibold tracking-tight">
+              {block.slice(4)}
+            </h3>
+          );
+        }
+        const lines = block.split('\n');
+        if (lines.every((l) => l.startsWith('- '))) {
+          return (
+            <ul key={key} className="space-y-2.5">
+              {lines.map((l) => (
+                <li key={l} className="flex gap-3.5">
+                  <span aria-hidden="true" className="mt-[0.75em] h-px w-4 shrink-0 bg-[var(--color-gilt)]" />
+                  <span>{inline(l.slice(2))}</span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        if (lines.every((l) => /^\d+\. /.test(l))) {
+          return (
+            <ol key={key} className="space-y-2.5">
+              {lines.map((l, i) => (
+                <li key={l} className="flex gap-3.5">
+                  <span className="numeric w-5 shrink-0 font-semibold text-[var(--color-gilt)]">{i + 1}</span>
+                  <span>{inline(l.replace(/^\d+\. /, ''))}</span>
+                </li>
+              ))}
+            </ol>
+          );
+        }
+        if (lines.length > 2 && lines.every((l) => l.trim().startsWith('|'))) {
+          return <SpecTable key={key} lines={lines} />;
+        }
+        return <p key={key}>{inline(block)}</p>;
+      })}
     </div>
   );
 }
