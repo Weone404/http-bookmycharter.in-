@@ -4,7 +4,20 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import type { Path } from '@/types/common';
 import { pageMetadata } from '@/lib/metadata';
-import { breadcrumbSchema, graph, webPageSchema } from '@/lib/schema';
+import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/schema';
+import type { Faq } from '@/types/faq';
+import {
+  FIXED_MINUTES,
+  HELICOPTER_MAX_KM,
+  RANGE_MARGIN,
+  ROUTING_FACTOR,
+  formatDuration,
+  formatKm,
+  greatCircleKm,
+  kmToNm,
+} from '@/lib/route-math';
+import { CHARTER_ROUTES, routeHref } from '@/data/charter-routes';
+import { FaqSection } from '@/components/content/FaqSection';
 import { AIRCRAFT_SPEC_SOURCE } from '@/data/aircraft.generated';
 import { AIRCRAFT, aircraftBySlug, formatRange, type ResolvedAircraft } from '@/data/aircraft';
 import {
@@ -66,6 +79,35 @@ function summaryFor(aircraft: ResolvedAircraft): string {
   return `The ${aircraft.name} is a ${kind} for charter in India${facts ? `, with ${facts}` : ''}. ${
     aircraft.sourceDescription ?? ''
   }`.trim();
+}
+
+/**
+ * Our route pages this type can fly nonstop, under the same planning rule the
+ * route pages state: flown distance is the straight line plus 10%, a type fits
+ * if 80% of its upper typical range covers it, and flying time is flown
+ * distance over typical cruise plus fixed taxi, climb and descent minutes.
+ */
+function nonstopRoutes(aircraft: ResolvedAircraft) {
+  const range = aircraft.specs.rangeNm;
+  const cruise = aircraft.specs.cruiseKts;
+  if (!range || !cruise) return [];
+  return CHARTER_ROUTES.flatMap((r) => {
+    const km = greatCircleKm(r.from.icao, r.to.icao);
+    if (km === null) return [];
+    if (aircraft.category === 'helicopter' && km > HELICOPTER_MAX_KM) return [];
+    const nm = kmToNm(km) * ROUTING_FACTOR;
+    if (range.max * RANGE_MARGIN < nm) return [];
+    const quick = formatDuration(nm / cruise.max + FIXED_MINUTES / 60);
+    const slow = formatDuration(nm / cruise.min + FIXED_MINUTES / 60);
+    return [
+      {
+        label: `${r.from.city} to ${r.to.city}`,
+        href: routeHref(r),
+        km,
+        time: quick === slow ? quick : `${quick} – ${slow}`,
+      },
+    ];
+  }).sort((a, b) => a.km - b.km);
 }
 
 export async function generateMetadata({
@@ -131,6 +173,46 @@ export default async function AircraftDetailPage({
     crew ? `Flown by ${crew} ${crew === '1' ? 'pilot' : 'pilots'}` : null,
     meta ? meta.description : null,
   ].filter((fact): fact is string => fact !== null);
+
+  const routes = nonstopRoutes(aircraft);
+  // Spread across the distances: shortest, longest and a few between.
+  const shown =
+    routes.length <= 6
+      ? routes
+      : [0, 0.2, 0.4, 0.6, 0.8, 1].map((q) => routes[Math.round(q * (routes.length - 1))]!)
+          .filter((r, idx, all) => all.indexOf(r) === idx);
+  const longest = routes[routes.length - 1];
+  const noun = meta ? meta.singular.toLowerCase() : 'aircraft';
+  const faqs: Faq[] = [
+    ...(seats
+      ? [{
+          question: `How many passengers does the ${aircraft.name} carry?`,
+          answer: `The ${aircraft.name} usually carries ${seats} passengers in a typical charter layout. The exact number depends on how the individual aircraft is fitted, so the charter desk confirms it for the aircraft quoted.`,
+        }]
+      : []),
+    ...(rangeKm
+      ? [{
+          question: `How far can the ${aircraft.name} fly without stopping?`,
+          answer: `Its typical range is about ${rangeKm}${range ? ` (${range})` : ''} in ideal conditions. With passengers, baggage, reserves and winds the practical distance is shorter${
+            longest
+              ? routes.length === CHARTER_ROUTES.length
+                ? '; that still covers every route on our site nonstop under our planning rule'
+                : `; of the routes on our site, the longest it fits nonstop under our planning rule is ${longest.label}, about ${formatKm(longest.km)}`
+              : ''
+          }.`,
+        }]
+      : []),
+    ...(speedKmh
+      ? [{
+          question: `How fast is the ${aircraft.name}?`,
+          answer: `The ${aircraft.name} cruises at about ${speedKmh}${speed ? ` (${speed})` : ''}. Door-to-door time also depends on taxi, climb, descent and the route flown, which is why our flying times add fixed minutes for those.`,
+        }]
+      : []),
+    {
+      question: `Can I charter the ${aircraft.name} in India?`,
+      answer: `Yes, when one is available for your date. Charter in India is flown by DGCA-permitted operators, and availability depends on where their aircraft are based. Ask for the ${aircraft.name}, or let the desk suggest another ${noun} that fits your route and group.`,
+    },
+  ];
 
   return (
     <>
@@ -215,17 +297,17 @@ export default async function AircraftDetailPage({
           <div className="space-y-10">
             {curated ? (
               <>
-                <PointList heading={`${aircraft.name}: best for`} points={curated.idealFor} />
+                <PointList heading={`What is the ${aircraft.name} best for?`} points={curated.idealFor} />
                 {curated.limitations ? (
                   <PointList
-                    heading={`${aircraft.name} alternatives`}
+                    heading={`When is another aircraft a better choice?`}
                     points={curated.limitations}
                   />
                 ) : null}
               </>
             ) : (
               <>
-                <PointList heading={`The ${aircraft.name} in simple terms`} points={simpleFacts} />
+                <PointList heading={`What is the ${aircraft.name} like?`} points={simpleFacts} />
                 {aircraft.sourceDescription ? (
                   <div>
                     <h2 className="text-[length:var(--text-h3)] font-semibold tracking-tight">
@@ -276,6 +358,40 @@ export default async function AircraftDetailPage({
         </Section>
       ) : null}
 
+      {shown.length > 0 ? (
+        <Section ground="surface" width="wide">
+          <h2 className="text-[length:var(--text-h2)] font-semibold leading-tight tracking-tight">
+            Which routes can the {aircraft.name} fly nonstop?
+          </h2>
+          <p className="mt-4 max-w-[65ch] text-[var(--color-ink-muted)]">
+            Of the {CHARTER_ROUTES.length} routes on our site, the {aircraft.name} fits{' '}
+            <span className="numeric font-semibold text-[var(--color-ink)]">{routes.length}</span> nonstop
+            under our planning rule
+            {longest && routes.length < CHARTER_ROUTES.length ? <>, up to {longest.label} at about {formatKm(longest.km)}</> : null}. A sample, shortest to
+            longest; times are estimates, not schedules.
+          </p>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((r) => (
+              <li key={r.href}>
+                <Link
+                  href={r.href}
+                  className="group flex h-full flex-col rounded-[var(--radius-card)] border border-[var(--color-hairline)] bg-[var(--color-ivory)] p-5 transition-colors hover:border-[var(--color-accent)]"
+                >
+                  <span className="font-semibold group-hover:text-[var(--color-accent-strong)]">{r.label}</span>
+                  <span className="numeric mt-2 text-[length:var(--text-small)] text-[var(--color-ink-muted)]">
+                    {formatKm(r.km)} · about {r.time}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      <Section ground="ivory" width="default">
+        <FaqSection heading={`${aircraft.name} charter questions`} faqs={faqs} />
+      </Section>
+
       <Section ground="ivory" width="wide" className="pt-0">
         <RelatedLinks
           links={[
@@ -311,6 +427,7 @@ export default async function AircraftDetailPage({
             label: aircraft.name,
             parent: hub.href,
           }),
+          faqSchema(faqs, aircraft.href),
         ])}
       />
     </>
