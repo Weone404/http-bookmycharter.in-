@@ -84,3 +84,9 @@ export function whatsappLink(message: string): string {
 export function absoluteUrl(path: string): string {
   return path === '/' ? SITE.url : `${SITE.url}${path}`;
 }
+
+/**
+ * GA4 measurement ID for bookmycharter.in (public: it appears in every page).
+ * A non-empty NEXT_PUBLIC_GA_ID in Vercel overrides it; an empty one does not.
+ */
+export const GA4_MEASUREMENT_ID = 'G-26SM4FK4HS';
