@@ -3,6 +3,7 @@
 import Script from 'next/script';
 import { useEffect } from 'react';
 import { isDelegatedEvent, track } from '@/lib/analytics';
+import { GA4_MEASUREMENT_ID } from '@/lib/site';
 
 /**
  * Measurement, env-gated.
@@ -16,7 +17,7 @@ import { isDelegatedEvent, track } from '@/lib/analytics';
  * be the reason a page is slow to become usable.
  */
 export function Analytics() {
-  const measurementId = process.env.NEXT_PUBLIC_GA_ID;
+  const measurementId = process.env.NEXT_PUBLIC_GA_ID?.trim() || GA4_MEASUREMENT_ID;
 
   /**
    * One delegated listener for every `data-track` element on the site —
