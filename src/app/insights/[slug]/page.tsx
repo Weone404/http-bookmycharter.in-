@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { pageMetadata } from '@/lib/metadata';
-import { breadcrumbSchema, graph, webPageSchema } from '@/lib/schema';
+import { breadcrumbSchema, faqSchema, graph, webPageSchema } from '@/lib/schema';
+import type { Faq } from '@/types/faq';
 import { absoluteUrl } from '@/lib/site';
 import { INSIGHTS, INSIGHT_CATEGORY_LABEL, insightBySlug } from '@/data/insights';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -30,6 +31,36 @@ export async function generateMetadata({
     description: article.summary,
     path: article.canonical,
   });
+}
+
+
+/** Plain text of a Prose block: links to their words, bold and list marks dropped. */
+const plain = (block: string) =>
+  block
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*/g, '')
+    .split('\n')
+    .map((l) => l.replace(/^(- |\d+\. )/, '').trim())
+    .filter((l) => !l.startsWith('|'))
+    .join(' ');
+
+/**
+ * The article's question headings and the answer printed under each, so the
+ * FAQ markup repeats only what the page shows. Tables are left out of the
+ * answer text; the sentence that introduces them stays.
+ */
+function questionsOf(body: readonly string[]): Faq[] {
+  const out: Faq[] = [];
+  body.forEach((block, i) => {
+    if (!block.startsWith('## ') || !block.trim().endsWith('?')) return;
+    const parts: string[] = [];
+    for (let k = i + 1; k < body.length && !body[k]!.startsWith('## ') && parts.length < 2; k += 1) {
+      const text = plain(body[k]!);
+      if (text) parts.push(text);
+    }
+    if (parts.length) out.push({ question: block.slice(3).trim(), answer: parts.join(' ') });
+  });
+  return out;
 }
 
 export default async function InsightPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -144,6 +175,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
             label: article.title,
             parent: '/insights',
           }),
+          faqSchema(questionsOf(article.body), article.canonical),
         ])}
       />
     </>
