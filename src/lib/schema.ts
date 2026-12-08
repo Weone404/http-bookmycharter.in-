@@ -29,6 +29,10 @@ export function organizationSchema(): JsonLdNode {
     '@id': `${SITE.url}/#organization`,
     name: SITE.name,
     legalName: SITE.legalName,
+    alternateName: ['BookMyCharter', 'bookmycharter.in'],
+    // Separates this business from the similarly named BookMyCharters (bookmycharters.com).
+    disambiguatingDescription:
+      'Book My Charter (bookmycharter.in) is a Delhi-based private jet, aircraft and helicopter charter desk. It is not BookMyCharters (bookmycharters.com).',
     url: SITE.url,
     logo: SITE.logo,
     description: voice().whatWeDo,
