@@ -10,6 +10,8 @@ import { Section } from '@/components/ui/Section';
 import { PageIntro } from '@/components/content/PageIntro';
 import { GlanceCard, IntroLayout } from '@/components/content/GlanceCard';
 import { Prose } from '@/components/content/Prose';
+import { OnThisPage } from '@/components/content/OnThisPage';
+import { proseHeadings } from '@/lib/heading-id';
 
 const TEXT = {
   en: {
@@ -24,6 +26,7 @@ const TEXT = {
     sources: 'Sources',
     other: 'यह गाइड हिंदी में पढ़ें',
     request: 'Request a Charter',
+    onPage: 'On this page',
   },
   hi: {
     eyebrow: 'गाइड',
@@ -37,6 +40,7 @@ const TEXT = {
     sources: 'स्रोत',
     other: 'Read this guide in English',
     request: 'चार्टर के लिए पूछें',
+    onPage: 'इस पेज पर',
   },
 } as const;
 
@@ -62,8 +66,10 @@ export function CrmArticleView({ post, lang }: { post: CrmPost; lang: CrmLang })
   const t = TEXT[lang];
   const path = crmPath(post.slug, lang);
   const blocks = crmBlocks(post.body_md);
+  const toc: [string, string][] = [];
   const faqs = cleanFaqs(post);
   const sources = cleanSources(post);
+  toc.push(...proseHeadings(blocks), ...(faqs.length ? [['guide-faqs', t.faqs] as [string, string]] : []));
   const published = isoDay(post.published_at);
   const updated = isoDay(post.updated_at);
   const words = [post.body_md, ...faqs.map((f) => `${f.question} ${f.answer}`)].join(' ').split(/\s+/).filter(Boolean).length;
@@ -123,21 +129,24 @@ export function CrmArticleView({ post, lang }: { post: CrmPost; lang: CrmLang })
             </PageIntro>
           }
           aside={
-            <GlanceCard
-              heading={t.glance}
-              stats={[
-                { label: t.reading, value: `${minutes} ${t.min}` },
-                ...(faqs.length ? [{ label: t.faqs, value: faqs.length }] : []),
-              ]}
-              primaryLabel={t.request}
-            />
+            <div className="rail-sticky">
+              <GlanceCard
+                heading={t.glance}
+                stats={[
+                  { label: t.reading, value: `${minutes} ${t.min}` },
+                  ...(faqs.length ? [{ label: t.faqs, value: faqs.length }] : []),
+                ]}
+                primaryLabel={t.request}
+              />
+              <OnThisPage heading={t.onPage} items={toc} />
+            </div>
           }
         >
           <article>
             <Prose paragraphs={blocks} />
             {faqs.length ? (
               <section className="mt-12 max-w-[68ch] space-y-6">
-                <h2 className="text-[length:var(--text-h2)] leading-tight">{t.faqs}</h2>
+                <h2 id="guide-faqs" className="scroll-mt-28 text-[length:var(--text-h2)] leading-tight">{t.faqs}</h2>
                 {faqs.map((f) => (
                   <div key={f.question}>
                     <h3 className="text-[length:var(--text-h3)] font-semibold tracking-tight">{f.question}</h3>

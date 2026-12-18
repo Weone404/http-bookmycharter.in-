@@ -12,6 +12,8 @@ import { Section } from '@/components/ui/Section';
 import { PageIntro } from '@/components/content/PageIntro';
 import { GlanceCard, IntroLayout } from '@/components/content/GlanceCard';
 import { Prose } from '@/components/content/Prose';
+import { OnThisPage } from '@/components/content/OnThisPage';
+import { proseHeadings } from '@/lib/heading-id';
 import { RelatedLinks } from '@/components/content/RelatedLinks';
 
 export async function generateStaticParams() {
@@ -128,16 +130,19 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
       <Section ground="ivory" width="wide">
         <IntroLayout
           aside={
-            <GlanceCard
-              heading="In this guide"
-              stats={[
-                { label: 'Reading time', value: `${minutes} min` },
-                { label: 'Related pages', value: article.supports.length },
-              ]}
-              {...(firstSupport
-                ? { secondaryHref: firstSupport.href, secondaryLabel: firstSupport.label }
-                : {})}
-            />
+            <div className="rail-sticky">
+              <GlanceCard
+                heading="In this guide"
+                stats={[
+                  { label: 'Reading time', value: `${minutes} min` },
+                  { label: 'Related pages', value: article.supports.length },
+                ]}
+                {...(firstSupport
+                  ? { secondaryHref: firstSupport.href, secondaryLabel: firstSupport.label }
+                  : {})}
+              />
+              <OnThisPage items={proseHeadings(article.body)} />
+            </div>
           }
           intro={
             <PageIntro

@@ -1,5 +1,6 @@
 import { inline } from './inline';
 import { SpecTable } from './SpecTable';
+import { headingId } from '@/lib/heading-id';
 
 /**
  * Body text at a readable measure, from a small markdown subset:
@@ -21,7 +22,11 @@ export function Prose({
         const key = `${index}-${block.slice(0, 24)}`;
         if (block.startsWith('## ')) {
           return (
-            <h2 key={key} className="pt-6 text-[length:var(--text-h2)] leading-tight first:pt-0">
+            <h2
+              key={key}
+              id={headingId(block.slice(3).trim())}
+              className="scroll-mt-28 pt-6 text-[length:var(--text-h2)] leading-tight first:pt-0"
+            >
               {block.slice(3)}
             </h2>
           );
