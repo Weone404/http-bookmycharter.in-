@@ -24,6 +24,8 @@ interface MetadataInput {
   readonly image?: { url: string; width: number; height: number; alt: string };
   /** Append " | Book My Charter". Off for long keyword titles that would be cut off anyway. */
   readonly brand?: boolean;
+  /** hreflang pairs for pages outside the static Hindi map (CRM posts). */
+  readonly languages?: Record<string, string>;
 }
 
 /**
@@ -53,14 +55,16 @@ export function pageMetadata({
   index = true,
   image,
   brand = true,
+  languages,
 }: MetadataInput): Metadata {
   const card = image ?? OG_IMAGE;
+  const langs = languages ?? languageAlternates(path);
   return {
     title: { absolute: brand ? `${title} | ${SITE.name}` : title },
     description,
     alternates: {
       canonical: absoluteUrl(path),
-      ...(languageAlternates(path) ? { languages: languageAlternates(path) } : {}),
+      ...(langs ? { languages: langs } : {}),
     },
     robots: index ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {

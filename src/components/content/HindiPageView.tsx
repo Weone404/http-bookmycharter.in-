@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-import { Noto_Sans_Devanagari, Noto_Serif_Devanagari } from 'next/font/google';
 import Link from 'next/link';
 import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import type { HindiPage } from '@/data/hindi';
@@ -9,19 +7,7 @@ import { Section } from '@/components/ui/Section';
 import { Container } from '@/components/ui/Container';
 import { SiteImageFill } from '@/components/ui/SiteImageFill';
 import { heroImageFor } from '@/lib/page-images';
-
-// Devanagari faces, loaded only on Hindi pages: the Latin display and body
-// fonts have no Devanagari glyphs, and a matched pair keeps the editorial feel.
-const hiSerif = Noto_Serif_Devanagari({
-  subsets: ['devanagari'],
-  weight: ['500', '600'],
-  display: 'swap',
-});
-const hiSans = Noto_Sans_Devanagari({
-  subsets: ['devanagari'],
-  weight: ['400', '600'],
-  display: 'swap',
-});
+import { HINDI_FONT_STYLE } from '@/lib/hindi-fonts';
 
 /**
  * One layout for every Hindi page. The page is marked lang="hi" so browsers,
@@ -33,13 +19,7 @@ export function HindiPageView({ page }: { page: HindiPage }) {
   return (
     <div
       lang="hi"
-      style={
-        {
-          '--font-display': `${hiSerif.style.fontFamily}, var(--font-cormorant), serif`,
-          '--font-sans': `${hiSans.style.fontFamily}, var(--font-manrope), sans-serif`,
-          fontFamily: 'var(--font-sans)',
-        } as CSSProperties
-      }
+      style={HINDI_FONT_STYLE}
     >
       <section className="on-dark relative isolate overflow-hidden bg-[var(--color-midnight)] text-[var(--color-ink-inverse)]">
         <SiteImageFill

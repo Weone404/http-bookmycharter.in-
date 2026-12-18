@@ -446,6 +446,11 @@ h2[class*='text-small'] {
 [lang='hi'] h2 {
   letter-spacing: 0 !important;
 }
+/* Small uppercase labels (eyebrows, card headings) are letter-spaced for Latin; Devanagari splits apart. */
+[lang='hi'] .uppercase {
+  letter-spacing: 0.02em !important;
+  text-transform: none;
+}
 
 /* Accent words in headlines use the separately loaded italic face. */
 h1 em,

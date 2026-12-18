@@ -4,6 +4,7 @@ import { absoluteUrl } from '@/lib/site';
 import { HINDI_ALTERNATE, HINDI_PAGES, hindiHref } from '@/data/hindi';
 import { PUBLISHED_AIRCRAFT } from '@/data/aircraft';
 import { INSIGHTS } from '@/data/insights';
+import { crmPath, crmPosts } from '@/lib/crm-blog';
 import { CHARTER_ROUTES, routeHref } from '@/data/charter-routes';
 import { DESTINATION_PAGES } from '@/data/destinations';
 import { HELICOPTER_CITIES, helicopterCityHref } from '@/data/helicopter-cities';
@@ -21,7 +22,9 @@ import { HELICOPTER_CITIES, helicopterCityHref } from '@/data/helicopter-cities'
  * `lastModified` is a real editing date. A uniform "now" on every URL is
  * discounted as fake freshness.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const registry = indexableRoutes().map((route) => ({
     url: absoluteUrl(route.path),
     lastModified: new Date(route.lastModified),
@@ -36,12 +39,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const insights = INSIGHTS.map((item) => ({
-    url: absoluteUrl(item.canonical),
-    lastModified: new Date(item.updated ?? item.published),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
+  // Guides approved in the CRM: English and Hindi, each pair linked both ways.
+  // A CRM rewrite of a built-in guide keeps that guide's one entry, with the rewrite's date.
+  const crm = await crmPosts();
+  const crmEn = new Map(crm.filter((p) => p.lang === 'en').map((p) => [p.slug, p]));
+  const crmEntry = (p: (typeof crm)[number]) => {
+    const self = absoluteUrl(crmPath(p.slug, p.lang));
+    const other = p.pair_slug ? absoluteUrl(crmPath(p.pair_slug, p.lang === 'en' ? 'hi' : 'en')) : null;
+    return {
+      url: self,
+      lastModified: new Date(p.updated_at),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      ...(other
+        ? { alternates: { languages: p.lang === 'en' ? { 'en-IN': self, 'hi-IN': other } : { 'en-IN': other, 'hi-IN': self } } }
+        : {}),
+    };
+  };
+
+  const insights = INSIGHTS.map((item) => {
+    const rewrite = crmEn.get(item.slug);
+    return rewrite
+      ? crmEntry(rewrite)
+      : {
+          url: absoluteUrl(item.canonical),
+          lastModified: new Date(item.updated ?? item.published),
+          changeFrequency: 'monthly' as const,
+          priority: 0.6,
+        };
+  });
+  const own = new Set(INSIGHTS.map((i) => i.slug));
+  const crmEntries = crm.filter((p) => !(p.lang === 'en' && own.has(p.slug))).map(crmEntry);
 
   const dated = (path: string, priority: number) => ({
     url: absoluteUrl(path),
@@ -87,5 +115,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...routes,
     ...helicopterCities,
     ...hindi,
-  ].map(withLanguages);
+  ]
+    .map(withLanguages)
+    .concat(crmEntries);
 }
